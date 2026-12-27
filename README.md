@@ -41,7 +41,7 @@
 - Indicateur visuel avec animation d'alerte
 
 ### ⚡ Contrôles complets
-- **6 interrupteurs programmables** : pompe, jets, bulles, chauffage, alimentation, verrouillage
+- **Jusqu'à 10 commandes** : interrupteurs, boutons, scripts, scènes (pompe, jets, bulles, chauffage…)
 - États visuels en direct
 - Boutons d'action rapide intégrés
 
@@ -59,6 +59,12 @@
 
 
 ## 🚀 Installation rapide
+
+### Avec HACS (recommandé)
+
+HACS → menu ⋮ → **Dépôts personnalisés** → `https://github.com/xez7082/spa-card`, type **Tableau de bord**, puis **Télécharger**.
+
+### Installation manuelle
 
 ### 1️⃣ Téléchargez le fichier
 
@@ -95,8 +101,9 @@ type: custom:spa-card
 # 🎨 Apparence générale
 card_title: "MY LAYZSPA"
 card_height: "640px"              # Hauteur (défaut: 640px)
-blur_amount: 15                   # Flou du fond (0-30)
-background_image: ""              # URL image de fond (optionnel)
+blur_amount: 15                   # Flou du fond (0-25)
+background_image: ""              # URL image de fond (défaut : /local/sparond2.png, sinon dégradé)
+show_status: false                # Bandeau d'état : prêt / en chauffe / temps restant
 
 # 🌡️ Gestion température
 entity_water_temp: "sensor.layzspa_temp_c"
@@ -113,6 +120,7 @@ entity_spa_hum: "sensor.spa_humidity"         # Optionnel
 # 🔋 État du spa
 entity_lz_ready: "binary_sensor.layzspa_ready"
 entity_lz_heater: "binary_sensor.layzspa_heater"
+entity_lz_conn: "binary_sensor.layzspa_connection"   # Optionnel (bandeau d'état)
 
 # 📐 Paramètres calcul chauffage
 lz_volume: 500                    # Volume en litres
@@ -149,6 +157,7 @@ entity_salt: "sensor.layzspa_salt"
 salt_min: 2500
 salt_max: 3500
 
+# ⚙️ Commandes : switch_1 à switch_10 (switch, button, script, scene…)
 # ⚙️ Interrupteur 1 - Pompe
 switch_1: "switch.layzspa_pump"
 name_switch_1: "Pompe"
@@ -175,9 +184,9 @@ name_switch_6: "Verrouillage"
 
 # 🎥 Caméra
 entity_camera: "camera.spa_rtsp"
-cam_w_px: 280                     # Largeur (défaut: 100%)
-cam_h_px: 210                     # Hauteur (défaut: 210px)
-cam_radius: 12                    # Arrondi des coins (px)
+cam_w_px: 280                     # Largeur (défaut: 50%)
+cam_h_px: 210                     # Hauteur (défaut: toute la hauteur)
+cam_radius: 14                    # Arrondi des coins (px)
 cam_x: 0                          # Décalage horizontal (px)
 cam_y: 0                          # Décalage vertical (px)
 
@@ -197,15 +206,47 @@ entity_flood_bat: "sensor.innondation_spa_battery"
 
 ---
 
-## 🎯 5 Onglets du menu
+## 🎯 4 onglets
 
 | Onglet | Icône | Contenu |
 |--------|-------|---------|
-| **Général** | 🏠 | Température, Thermostat, Maintenance, Sécurit�� |
-| **Programmation** | 📅 | Planification de l'activation du chauffage |
+| **Accueil** | 🏠 | Température, Thermostat, Maintenance, Sécurité |
 | **Chimie** | ⚗️ | pH, ORP, TDS, Sel avec plages d'alerte |
-| **Caméra** | 🎥 | Flux vidéo en direct + Mode plein écran |
-| **Interrupteurs** | ⚙️ | Contrôle des 6 commandes principales |
+| **Caméra** | 🎥 | Vidéo en direct, plein écran et programmation de la chauffe (l'onglet s'appelle **Programme** sans caméra) |
+| **Équipements** | ⚙️ | Jusqu'à 10 commandes |
+
+---
+
+## ⏰ Lancer la chauffe à l'heure
+
+La carte règle l'heure voulue et **estime** l'heure de démarrage ; elle ne lance pas la chauffe elle-même.
+Il faut une aide « Date et/ou heure » (heure seule) nommée `input_datetime.spa_ready_at`, et une automatisation comme celle-ci
+(adaptez 500 L, 1942 W et 0.7 = 30 % de pertes à vos réglages de carte) :
+
+```yaml
+alias: Spa - démarrage programmé
+triggers:
+  - trigger: time_pattern
+    minutes: "/5"
+conditions:
+  - condition: state
+    entity_id: climate.layzspa_temperature_control
+    state: "off"
+  - condition: template
+    value_template: >
+      {% set eau = states('sensor.layzspa_temp_c') | float(99) %}
+      {% set cible = state_attr('climate.layzspa_temperature_control', 'temperature') | float(0) %}
+      {% set heures = 500 * 1.163 * (cible - eau) / (1942 * 0.7) %}
+      {% set pret = today_at(states('input_datetime.spa_ready_at')) %}
+      {% set pret = pret if pret > now() else pret + timedelta(days=1) %}
+      {{ cible - eau > 0.5 and now() >= pret - timedelta(hours=heures) }}
+actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: climate.layzspa_temperature_control
+    data:
+      hvac_mode: heat
+```
 
 ---
 
@@ -244,9 +285,9 @@ Assurez-vous que votre intégration **LayZSpa** fournit ces entités :
 Éditez les variables CSS dans le fichier `spa-card.js` section `static styles` :
 ```css
 :host {
-  --glass-border: rgba(255,255,255,0.12);
-  --txt-p: #ffffff;
-  --txt-s: rgba(255,255,255,0.65);
+  --accent: #00f9f9;
+  --glass: rgba(255,255,255,.08);
+  --warn: #ff9800;
 }
 ```
 
@@ -326,7 +367,7 @@ Créé avec ❤️ pour la communauté Home Assistant
 
 - **Home Assistant** : https://www.home-assistant.io
 - **Lit Element** : https://lit.dev
-- **LayZSpa Integration** : https://github.com/spaceman006/layzspa
+- **LayZSpa Integration** : https://github.com/visualapproach/WiFi-remote-for-Bestway-Lay-Z-SPA
 
 ---
 
