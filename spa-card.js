@@ -1,11 +1,14 @@
-import {
-  LitElement,
-  html,
-  css
-} from "https://unpkg.com/lit-element@2.4.0/lit-element.js?module";
+/*! SPA Card — https://github.com/xez7082/spa-card — MIT */
+const SPA_CARD_VERSION = '33.12';
+
+// Lit 3 (© Google LLC, BSD-3-Clause) est intégré ci-dessous : la carte ne dépend
+// plus d'unpkg.com et fonctionne sans accès Internet. Ne pas modifier cette ligne.
+const { LitElement, html, css } = (()=>{var L=Object.defineProperty;var ft=Object.getOwnPropertyDescriptor;var mt=Object.getOwnPropertyNames;var At=Object.prototype.hasOwnProperty;var gt=(r,t)=>{for(var e in t)L(r,e,{get:t[e],enumerable:!0})},yt=(r,t,e,s)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of mt(t))!At.call(r,i)&&i!==e&&L(r,i,{get:()=>t[i],enumerable:!(s=ft(t,i))||s.enumerable});return r};var vt=r=>yt(L({},"__esModule",{value:!0}),r);var Rt={};gt(Rt,{LitElement:()=>m,css:()=>D,html:()=>ut});var M=globalThis,N=M.ShadowRoot&&(M.ShadyCSS===void 0||M.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,k=Symbol(),Q=new WeakMap,b=class{constructor(t,e,s){if(this._$cssResult$=!0,s!==k)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=t,this.t=e}get styleSheet(){let t=this.o,e=this.t;if(N&&t===void 0){let s=e!==void 0&&e.length===1;s&&(t=Q.get(e)),t===void 0&&((this.o=t=new CSSStyleSheet).replaceSync(this.cssText),s&&Q.set(e,t))}return t}toString(){return this.cssText}},X=r=>new b(typeof r=="string"?r:r+"",void 0,k),D=(r,...t)=>{let e=r.length===1?r[0]:t.reduce((s,i,o)=>s+(n=>{if(n._$cssResult$===!0)return n.cssText;if(typeof n=="number")return n;throw Error("Value passed to 'css' function must be a 'css' function result: "+n+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(i)+r[o+1],r[0]);return new b(e,r,k)},Y=(r,t)=>{if(N)r.adoptedStyleSheets=t.map(e=>e instanceof CSSStyleSheet?e:e.styleSheet);else for(let e of t){let s=document.createElement("style"),i=M.litNonce;i!==void 0&&s.setAttribute("nonce",i),s.textContent=e.cssText,r.appendChild(s)}},j=N?r=>r:r=>r instanceof CSSStyleSheet?(t=>{let e="";for(let s of t.cssRules)e+=s.cssText;return X(e)})(r):r;var{is:St,defineProperty:Et,getOwnPropertyDescriptor:bt,getOwnPropertyNames:Ct,getOwnPropertySymbols:wt,getPrototypeOf:xt}=Object,T=globalThis,tt=T.trustedTypes,Pt=tt?tt.emptyScript:"",Ut=T.reactiveElementPolyfillSupport,C=(r,t)=>r,B={toAttribute(r,t){switch(t){case Boolean:r=r?Pt:null;break;case Object:case Array:r=r==null?r:JSON.stringify(r)}return r},fromAttribute(r,t){let e=r;switch(t){case Boolean:e=r!==null;break;case Number:e=r===null?null:Number(r);break;case Object:case Array:try{e=JSON.parse(r)}catch{e=null}}return e}},st=(r,t)=>!St(r,t),et={attribute:!0,type:String,converter:B,reflect:!1,useDefault:!1,hasChanged:st};Symbol.metadata??=Symbol("metadata"),T.litPropertyMetadata??=new WeakMap;var $=class extends HTMLElement{static addInitializer(t){this._$Ei(),(this.l??=[]).push(t)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(t,e=et){if(e.state&&(e.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(t)&&((e=Object.create(e)).wrapped=!0),this.elementProperties.set(t,e),!e.noAccessor){let s=Symbol(),i=this.getPropertyDescriptor(t,s,e);i!==void 0&&Et(this.prototype,t,i)}}static getPropertyDescriptor(t,e,s){let{get:i,set:o}=bt(this.prototype,t)??{get(){return this[e]},set(n){this[e]=n}};return{get:i,set(n){let l=i?.call(this);o?.call(this,n),this.requestUpdate(t,l,s)},configurable:!0,enumerable:!0}}static getPropertyOptions(t){return this.elementProperties.get(t)??et}static _$Ei(){if(this.hasOwnProperty(C("elementProperties")))return;let t=xt(this);t.finalize(),t.l!==void 0&&(this.l=[...t.l]),this.elementProperties=new Map(t.elementProperties)}static finalize(){if(this.hasOwnProperty(C("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(C("properties"))){let e=this.properties,s=[...Ct(e),...wt(e)];for(let i of s)this.createProperty(i,e[i])}let t=this[Symbol.metadata];if(t!==null){let e=litPropertyMetadata.get(t);if(e!==void 0)for(let[s,i]of e)this.elementProperties.set(s,i)}this._$Eh=new Map;for(let[e,s]of this.elementProperties){let i=this._$Eu(e,s);i!==void 0&&this._$Eh.set(i,e)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(t){let e=[];if(Array.isArray(t)){let s=new Set(t.flat(1/0).reverse());for(let i of s)e.unshift(j(i))}else t!==void 0&&e.push(j(t));return e}static _$Eu(t,e){let s=e.attribute;return s===!1?void 0:typeof s=="string"?s:typeof t=="string"?t.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(t=>this.enableUpdating=t),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(t=>t(this))}addController(t){(this._$EO??=new Set).add(t),this.renderRoot!==void 0&&this.isConnected&&t.hostConnected?.()}removeController(t){this._$EO?.delete(t)}_$E_(){let t=new Map,e=this.constructor.elementProperties;for(let s of e.keys())this.hasOwnProperty(s)&&(t.set(s,this[s]),delete this[s]);t.size>0&&(this._$Ep=t)}createRenderRoot(){let t=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return Y(t,this.constructor.elementStyles),t}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(t=>t.hostConnected?.())}enableUpdating(t){}disconnectedCallback(){this._$EO?.forEach(t=>t.hostDisconnected?.())}attributeChangedCallback(t,e,s){this._$AK(t,s)}_$ET(t,e){let s=this.constructor.elementProperties.get(t),i=this.constructor._$Eu(t,s);if(i!==void 0&&s.reflect===!0){let o=(s.converter?.toAttribute!==void 0?s.converter:B).toAttribute(e,s.type);this._$Em=t,o==null?this.removeAttribute(i):this.setAttribute(i,o),this._$Em=null}}_$AK(t,e){let s=this.constructor,i=s._$Eh.get(t);if(i!==void 0&&this._$Em!==i){let o=s.getPropertyOptions(i),n=typeof o.converter=="function"?{fromAttribute:o.converter}:o.converter?.fromAttribute!==void 0?o.converter:B;this._$Em=i;let l=n.fromAttribute(e,o.type);this[i]=l??this._$Ej?.get(i)??l,this._$Em=null}}requestUpdate(t,e,s,i=!1,o){if(t!==void 0){let n=this.constructor;if(i===!1&&(o=this[t]),s??=n.getPropertyOptions(t),!((s.hasChanged??st)(o,e)||s.useDefault&&s.reflect&&o===this._$Ej?.get(t)&&!this.hasAttribute(n._$Eu(t,s))))return;this.C(t,e,s)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(t,e,{useDefault:s,reflect:i,wrapped:o},n){s&&!(this._$Ej??=new Map).has(t)&&(this._$Ej.set(t,n??e??this[t]),o!==!0||n!==void 0)||(this._$AL.has(t)||(this.hasUpdated||s||(e=void 0),this._$AL.set(t,e)),i===!0&&this._$Em!==t&&(this._$Eq??=new Set).add(t))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(e){Promise.reject(e)}let t=this.scheduleUpdate();return t!=null&&await t,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[i,o]of this._$Ep)this[i]=o;this._$Ep=void 0}let s=this.constructor.elementProperties;if(s.size>0)for(let[i,o]of s){let{wrapped:n}=o,l=this[i];n!==!0||this._$AL.has(i)||l===void 0||this.C(i,void 0,o,l)}}let t=!1,e=this._$AL;try{t=this.shouldUpdate(e),t?(this.willUpdate(e),this._$EO?.forEach(s=>s.hostUpdate?.()),this.update(e)):this._$EM()}catch(s){throw t=!1,this._$EM(),s}t&&this._$AE(e)}willUpdate(t){}_$AE(t){this._$EO?.forEach(e=>e.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(t)),this.updated(t)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(t){return!0}update(t){this._$Eq&&=this._$Eq.forEach(e=>this._$ET(e,this[e])),this._$EM()}updated(t){}firstUpdated(t){}};$.elementStyles=[],$.shadowRootOptions={mode:"open"},$[C("elementProperties")]=new Map,$[C("finalized")]=new Map,Ut?.({ReactiveElement:$}),(T.reactiveElementVersions??=[]).push("2.1.2");var F=globalThis,it=r=>r,R=F.trustedTypes,rt=R?R.createPolicy("lit-html",{createHTML:r=>r}):void 0,ct="$lit$",f=`lit$${Math.random().toFixed(9).slice(2)}$`,pt="?"+f,Ot=`<${pt}>`,y=document,x=()=>y.createComment(""),P=r=>r===null||typeof r!="object"&&typeof r!="function",J=Array.isArray,Ht=r=>J(r)||typeof r?.[Symbol.iterator]=="function",z=`[ 	
+\f\r]`,w=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,ot=/-->/g,nt=/>/g,A=RegExp(`>|${z}(?:([^\\s"'>=/]+)(${z}*=${z}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),ht=/'/g,at=/"/g,dt=/^(?:script|style|textarea|title)$/i,Z=r=>(t,...e)=>({_$litType$:r,strings:t,values:e}),ut=Z(1),zt=Z(2),It=Z(3),v=Symbol.for("lit-noChange"),p=Symbol.for("lit-nothing"),lt=new WeakMap,g=y.createTreeWalker(y,129);function $t(r,t){if(!J(r)||!r.hasOwnProperty("raw"))throw Error("invalid template strings array");return rt!==void 0?rt.createHTML(t):t}var Mt=(r,t)=>{let e=r.length-1,s=[],i,o=t===2?"<svg>":t===3?"<math>":"",n=w;for(let l=0;l<e;l++){let h=r[l],c,d,a=-1,u=0;for(;u<h.length&&(n.lastIndex=u,d=n.exec(h),d!==null);)u=n.lastIndex,n===w?d[1]==="!--"?n=ot:d[1]!==void 0?n=nt:d[2]!==void 0?(dt.test(d[2])&&(i=RegExp("</"+d[2],"g")),n=A):d[3]!==void 0&&(n=A):n===A?d[0]===">"?(n=i??w,a=-1):d[1]===void 0?a=-2:(a=n.lastIndex-d[2].length,c=d[1],n=d[3]===void 0?A:d[3]==='"'?at:ht):n===at||n===ht?n=A:n===ot||n===nt?n=w:(n=A,i=void 0);let _=n===A&&r[l+1].startsWith("/>")?" ":"";o+=n===w?h+Ot:a>=0?(s.push(c),h.slice(0,a)+ct+h.slice(a)+f+_):h+f+(a===-2?l:_)}return[$t(r,o+(r[e]||"<?>")+(t===2?"</svg>":t===3?"</math>":"")),s]},U=class r{constructor({strings:t,_$litType$:e},s){let i;this.parts=[];let o=0,n=0,l=t.length-1,h=this.parts,[c,d]=Mt(t,e);if(this.el=r.createElement(c,s),g.currentNode=this.el.content,e===2||e===3){let a=this.el.content.firstChild;a.replaceWith(...a.childNodes)}for(;(i=g.nextNode())!==null&&h.length<l;){if(i.nodeType===1){if(i.hasAttributes())for(let a of i.getAttributeNames())if(a.endsWith(ct)){let u=d[n++],_=i.getAttribute(a).split(f),H=/([.?@])?(.*)/.exec(u);h.push({type:1,index:o,name:H[2],strings:_,ctor:H[1]==="."?V:H[1]==="?"?W:H[1]==="@"?q:E}),i.removeAttribute(a)}else a.startsWith(f)&&(h.push({type:6,index:o}),i.removeAttribute(a));if(dt.test(i.tagName)){let a=i.textContent.split(f),u=a.length-1;if(u>0){i.textContent=R?R.emptyScript:"";for(let _=0;_<u;_++)i.append(a[_],x()),g.nextNode(),h.push({type:2,index:++o});i.append(a[u],x())}}}else if(i.nodeType===8)if(i.data===pt)h.push({type:2,index:o});else{let a=-1;for(;(a=i.data.indexOf(f,a+1))!==-1;)h.push({type:7,index:o}),a+=f.length-1}o++}}static createElement(t,e){let s=y.createElement("template");return s.innerHTML=t,s}};function S(r,t,e=r,s){if(t===v)return t;let i=s!==void 0?e._$Co?.[s]:e._$Cl,o=P(t)?void 0:t._$litDirective$;return i?.constructor!==o&&(i?._$AO?.(!1),o===void 0?i=void 0:(i=new o(r),i._$AT(r,e,s)),s!==void 0?(e._$Co??=[])[s]=i:e._$Cl=i),i!==void 0&&(t=S(r,i._$AS(r,t.values),i,s)),t}var I=class{constructor(t,e){this._$AV=[],this._$AN=void 0,this._$AD=t,this._$AM=e}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(t){let{el:{content:e},parts:s}=this._$AD,i=(t?.creationScope??y).importNode(e,!0);g.currentNode=i;let o=g.nextNode(),n=0,l=0,h=s[0];for(;h!==void 0;){if(n===h.index){let c;h.type===2?c=new O(o,o.nextSibling,this,t):h.type===1?c=new h.ctor(o,h.name,h.strings,this,t):h.type===6&&(c=new K(o,this,t)),this._$AV.push(c),h=s[++l]}n!==h?.index&&(o=g.nextNode(),n++)}return g.currentNode=y,i}p(t){let e=0;for(let s of this._$AV)s!==void 0&&(s.strings!==void 0?(s._$AI(t,s,e),e+=s.strings.length-2):s._$AI(t[e])),e++}},O=class r{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(t,e,s,i){this.type=2,this._$AH=p,this._$AN=void 0,this._$AA=t,this._$AB=e,this._$AM=s,this.options=i,this._$Cv=i?.isConnected??!0}get parentNode(){let t=this._$AA.parentNode,e=this._$AM;return e!==void 0&&t?.nodeType===11&&(t=e.parentNode),t}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(t,e=this){t=S(this,t,e),P(t)?t===p||t==null||t===""?(this._$AH!==p&&this._$AR(),this._$AH=p):t!==this._$AH&&t!==v&&this._(t):t._$litType$!==void 0?this.$(t):t.nodeType!==void 0?this.T(t):Ht(t)?this.k(t):this._(t)}O(t){return this._$AA.parentNode.insertBefore(t,this._$AB)}T(t){this._$AH!==t&&(this._$AR(),this._$AH=this.O(t))}_(t){this._$AH!==p&&P(this._$AH)?this._$AA.nextSibling.data=t:this.T(y.createTextNode(t)),this._$AH=t}$(t){let{values:e,_$litType$:s}=t,i=typeof s=="number"?this._$AC(t):(s.el===void 0&&(s.el=U.createElement($t(s.h,s.h[0]),this.options)),s);if(this._$AH?._$AD===i)this._$AH.p(e);else{let o=new I(i,this),n=o.u(this.options);o.p(e),this.T(n),this._$AH=o}}_$AC(t){let e=lt.get(t.strings);return e===void 0&&lt.set(t.strings,e=new U(t)),e}k(t){J(this._$AH)||(this._$AH=[],this._$AR());let e=this._$AH,s,i=0;for(let o of t)i===e.length?e.push(s=new r(this.O(x()),this.O(x()),this,this.options)):s=e[i],s._$AI(o),i++;i<e.length&&(this._$AR(s&&s._$AB.nextSibling,i),e.length=i)}_$AR(t=this._$AA.nextSibling,e){for(this._$AP?.(!1,!0,e);t!==this._$AB;){let s=it(t).nextSibling;it(t).remove(),t=s}}setConnected(t){this._$AM===void 0&&(this._$Cv=t,this._$AP?.(t))}},E=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(t,e,s,i,o){this.type=1,this._$AH=p,this._$AN=void 0,this.element=t,this.name=e,this._$AM=i,this.options=o,s.length>2||s[0]!==""||s[1]!==""?(this._$AH=Array(s.length-1).fill(new String),this.strings=s):this._$AH=p}_$AI(t,e=this,s,i){let o=this.strings,n=!1;if(o===void 0)t=S(this,t,e,0),n=!P(t)||t!==this._$AH&&t!==v,n&&(this._$AH=t);else{let l=t,h,c;for(t=o[0],h=0;h<o.length-1;h++)c=S(this,l[s+h],e,h),c===v&&(c=this._$AH[h]),n||=!P(c)||c!==this._$AH[h],c===p?t=p:t!==p&&(t+=(c??"")+o[h+1]),this._$AH[h]=c}n&&!i&&this.j(t)}j(t){t===p?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,t??"")}},V=class extends E{constructor(){super(...arguments),this.type=3}j(t){this.element[this.name]=t===p?void 0:t}},W=class extends E{constructor(){super(...arguments),this.type=4}j(t){this.element.toggleAttribute(this.name,!!t&&t!==p)}},q=class extends E{constructor(t,e,s,i,o){super(t,e,s,i,o),this.type=5}_$AI(t,e=this){if((t=S(this,t,e,0)??p)===v)return;let s=this._$AH,i=t===p&&s!==p||t.capture!==s.capture||t.once!==s.once||t.passive!==s.passive,o=t!==p&&(s===p||i);i&&this.element.removeEventListener(this.name,this,s),o&&this.element.addEventListener(this.name,this,t),this._$AH=t}handleEvent(t){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,t):this._$AH.handleEvent(t)}},K=class{constructor(t,e,s){this.element=t,this.type=6,this._$AN=void 0,this._$AM=e,this.options=s}get _$AU(){return this._$AM._$AU}_$AI(t){S(this,t)}};var Nt=F.litHtmlPolyfillSupport;Nt?.(U,O),(F.litHtmlVersions??=[]).push("3.3.3");var _t=(r,t,e)=>{let s=e?.renderBefore??t,i=s._$litPart$;if(i===void 0){let o=e?.renderBefore??null;s._$litPart$=i=new O(t.insertBefore(x(),o),o,void 0,e??{})}return i._$AI(r),i};var G=globalThis,m=class extends ${constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let t=super.createRenderRoot();return this.renderOptions.renderBefore??=t.firstChild,t}update(t){let e=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(t),this._$Do=_t(e,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return v}};m._$litElement$=!0,m.finalized=!0,G.litElementHydrateSupport?.({LitElement:m});var Tt=G.litElementPolyfillSupport;Tt?.({LitElement:m});(G.litElementVersions??=[]).push("4.2.2");return vt(Rt);})();
 
 // ═══════════════════════════════════════════════════════════════════
-//  ÉDITEUR  —  V33  (LayZSpa intégré)
+//  ÉDITEUR  —  V33.12  (LayZSpa intégré)
 // ═══════════════════════════════════════════════════════════════════
 class SpaCardEditor extends LitElement {
 
@@ -19,9 +22,20 @@ class SpaCardEditor extends LitElement {
     this._open = new Set(['a-disp', 'a-temps', 'a-layzspa', 'a-ph', 'a-cdim']);
   }
 
+  // ha-form est chargé à la demande par Home Assistant : on force son chargement
+  connectedCallback() {
+    super.connectedCallback();
+    if (customElements.get('ha-form')) return;
+    window.loadCardHelpers?.()
+      .then(h => h.createCardElement({ type:'entities', entities:[] }))
+      .then(card => card?.constructor?.getConfigElement?.())
+      .catch(() => {});
+  }
+
   setConfig(config) { this._config = { ...config }; }
 
   _val(ev) {
+    ev.stopPropagation();
     if (!this._config || !this.hass) return;
     this.dispatchEvent(new CustomEvent('config-changed', {
       detail: { config: ev.detail.value },
@@ -46,7 +60,8 @@ class SpaCardEditor extends LitElement {
         </div>
         <div class="acb"><div class="acbi">
           <ha-form .hass=${this.hass} .data=${this._config}
-            .schema=${schema} @value-changed=${this._val}>
+            .schema=${schema} .computeLabel=${f => f.label ?? f.name}
+            @value-changed=${this._val}>
           </ha-form>
         </div></div>
       </div>`;
@@ -58,7 +73,8 @@ class SpaCardEditor extends LitElement {
         { name:'card_title',       label:'Titre du spa',                selector:{ text:{} } },
         { name:'background_image', label:'Image de fond (URL)',          selector:{ text:{} } },
         { name:'card_height',      label:'Hauteur totale (ex : 580px)', selector:{ text:{} } },
-        { name:'blur_amount',      label:'Intensité du flou (0–25 px)', selector:{ number:{ mode:'slider', min:0, max:25 } } }
+        { name:'blur_amount',      label:'Intensité du flou (0–25 px)', selector:{ number:{ mode:'slider', min:0, max:25 } } },
+        { name:'show_status',      label:"Afficher le bandeau d'état (prêt / en chauffe)", selector:{ boolean:{} } }
       ])}`;
   }
 
@@ -75,7 +91,6 @@ class SpaCardEditor extends LitElement {
       ${this._acc('a-layzspa','background:rgba(251,191,36,.15);color:#f59e0b;','SPA','LayZSpa — états & maintenance',[
         { name:'entity_lz_ready',     label:'Prêt (binary_sensor.layzspa_ready)',       selector:{ entity:{ domain:'binary_sensor' } } },
         { name:'entity_lz_heater',    label:'Chauffage actif (binary_sensor…heater)',   selector:{ entity:{ domain:'binary_sensor' } } },
-        { name:'entity_lz_ttr',       label:'Temps restant avant prêt (sensor…time_to_ready)', selector:{ entity:{ domain:'sensor' } } },
         { name:'entity_lz_conn',      label:'Connexion WiFi (binary_sensor…connection)',selector:{ entity:{ domain:'binary_sensor' } } },
         { name:'entity_lz_filter',    label:'Âge filtre — jours (sensor…filter_age)',  selector:{ entity:{ domain:'sensor' } } },
         { name:'lz_filter_max',       label:'Alerter filtre après (jours)',             selector:{ number:{ mode:'box', min:1, max:365 } } },
@@ -93,7 +108,7 @@ class SpaCardEditor extends LitElement {
       ${this._acc('a-hum','background:rgba(52,211,153,.15);color:#10b981;','~','Humidité & Énergie',[
         { name:'entity_ext_hum',   label:'Humidité extérieure',    selector:{ entity:{ domain:'sensor' } } },
         { name:'entity_spa_hum',   label:'Humidité spa',            selector:{ entity:{ domain:'sensor' } } },
-        { name:'main_cons_entity', label:'Sonde conso (W ou kWh)', selector:{ entity:{} } }
+        { name:'main_cons_entity', label:'Puissance instantanée (W)', selector:{ entity:{ domain:'sensor' } } }
       ])}
       ${this._acc('a-flood','background:rgba(56,189,248,.15);color:#0ea5e9;','💧',"Capteur d'inondation",[
         { name:'entity_water_leak', label:'Détecteur fuite eau',   selector:{ entity:{ domain:'binary_sensor' } } },
@@ -196,10 +211,10 @@ class SpaCardEditor extends LitElement {
     .tbox {
       width:32px; height:32px; border-radius:9px;
       display:flex; align-items:center; justify-content:center;
-      font-size:11px; font-weight:700; letter-spacing:-.3px; transition:.18s;
+      font-size:12px; font-weight:700; letter-spacing:-.3px; transition:.18s;
     }
     .tlbl {
-      font-size:10px; color:var(--secondary-text-color,#888);
+      font-size:12px; color:var(--secondary-text-color,#888);
       letter-spacing:.2px; transition:color .18s; white-space:nowrap;
     }
     .tab.on .tlbl { color:var(--primary-text-color,#212121); font-weight:500; }
@@ -214,7 +229,7 @@ class SpaCardEditor extends LitElement {
     .aibox {
       width:32px; height:32px; border-radius:9px;
       display:flex; align-items:center; justify-content:center;
-      font-size:11px; font-weight:700; flex-shrink:0; letter-spacing:-.3px;
+      font-size:12px; font-weight:700; flex-shrink:0; letter-spacing:-.3px;
     }
     .ach-title { flex:1; font-size:13px; font-weight:500; color:var(--primary-text-color,#212121); }
     .arr { --mdc-icon-size:20px; color:var(--secondary-text-color,#aaa); transition:transform .28s cubic-bezier(.4,0,.2,1); }
@@ -225,11 +240,11 @@ class SpaCardEditor extends LitElement {
     .acbi { padding:6px 6px 14px; }
   `;
 }
-customElements.define('spa-card-editor', SpaCardEditor);
+if (!customElements.get('spa-card-editor')) customElements.define('spa-card-editor', SpaCardEditor);
 
 
 // ═══════════════════════════════════════════════════════════════════
-//  CARTE  —  V33  (LayZSpa intégré)
+//  CARTE  —  V33.12  (LayZSpa intégré)
 // ═══════════════════════════════════════════════════════════════════
 class SpaCard extends LitElement {
 
@@ -245,7 +260,6 @@ class SpaCard extends LitElement {
       // LayZSpa
       entity_lz_ready:   'binary_sensor.layzspa_ready',
       entity_lz_heater:  'binary_sensor.layzspa_heater',
-      entity_lz_ttr:     'sensor.layzspa_time_to_ready',
       entity_lz_conn:    'binary_sensor.layzspa_connection',
       entity_lz_filter:  'sensor.layzspa_filter_age',
       lz_volume:      500,
@@ -284,7 +298,36 @@ class SpaCard extends LitElement {
   }
 
   constructor() { super(); this._tab = 'home'; this._camExpanded = false; }
-  setConfig(config) { this.config = config; }
+  setConfig(config) {
+    if (!config) throw new Error('spa-card : configuration manquante');
+    this.config = config;
+    // Entités utilisées par la carte (pour ne redessiner que si l'une change)
+    this._ids = Object.values(config).filter(v => typeof v === 'string' && /^[a-z_]+\.[a-z0-9_]+$/.test(v));
+  }
+
+  shouldUpdate(changed) {
+    if (!this.config || !this.hass) return false;
+    if (changed.size > 1 || !changed.has('hass')) return true;
+    const old = changed.get('hass');
+    return !old || this._ids.some(id => old.states[id] !== this.hass.states[id]);
+  }
+
+  // hui-image est chargé à la demande par Home Assistant : on force son chargement
+  firstUpdated() {
+    const cam = this.config.entity_camera;
+    if (!cam || customElements.get('hui-image')) return;
+    window.loadCardHelpers?.()
+      .then(h => h.createCardElement({ type:'picture-entity', entity:cam, camera_image:cam }))
+      .catch(() => {});
+  }
+
+  updated() {
+    const dlg = this.renderRoot.querySelector('dialog.cam-modal');
+    if (dlg && !dlg.open) dlg.showModal();
+  }
+
+  disconnectedCallback() { super.disconnectedCallback(); this._camExpanded = false; }
+
   getCardSize() { return Math.ceil((parseInt(this.config?.card_height)||640)/50); }
 
   _exists(id) {
@@ -294,24 +337,32 @@ class SpaCard extends LitElement {
     );
   }
 
+  // Entité configurée et connue de HA, mais qui ne répond plus
+  _lost(id) { return !!id && !!this.hass?.states[id] && !this._exists(id); }
+
+  _num(id) {
+    const v = this._exists(id) ? parseFloat(this._state(id)) : NaN;
+    return isNaN(v) ? null : v;
+  }
+
   _state(id) { return this._exists(id) ? this.hass.states[id].state : null; }
   _attr(id, a) { return this.hass?.states[id]?.attributes?.[a] ?? null; }
 
   _changeTemp(offset) {
-    const id = this.config.entity_target_temp;
-    if (!this._exists(id)) return;
-    const cur = this.config.entity_target_temp.startsWith('climate.')
-      ? parseFloat(this._attr(id, 'temperature') ?? this._state(id))
-      : parseFloat(this._state(id));
+    const id  = this.config.entity_target_temp;
+    const cur = parseFloat(this._targetTemp());
     if (isNaN(cur)) return;
-    const mn = Number(this.config.target_temp_min ?? this._attr(id,'min') ?? 10);
-    const mx = Number(this.config.target_temp_max ?? this._attr(id,'max') ?? 45);
-    const val = Math.min(mx, Math.max(mn, Math.round((cur+offset)*2)/2));
+    const mn   = Number(this.config.target_temp_min ?? this._attr(id,'min_temp') ?? this._attr(id,'min') ?? 10);
+    const mx   = Number(this.config.target_temp_max ?? this._attr(id,'max_temp') ?? this._attr(id,'max') ?? 45);
+    // Respecte le pas de l'appareil (un thermostat au degré près refuse 0,5)
+    const step = Number(this._attr(id,'target_temp_step') ?? this._attr(id,'step')) || 0.5;
+    const move = Math.sign(offset) * Math.max(Math.abs(offset), step);
+    const val  = Math.min(mx, Math.max(mn, Number((Math.round((cur+move)/step)*step).toFixed(2))));
     const domain = id.split('.')[0];
     if (domain==='climate') {
       this.hass.callService('climate','set_temperature',{ entity_id:id, temperature:val });
-    } else {
-      this.hass.callService('input_number','set_value',{ entity_id:id, value:val });
+    } else if (domain==='input_number' || domain==='number') {
+      this.hass.callService(domain,'set_value',{ entity_id:id, value:val });
     }
   }
 
@@ -331,12 +382,10 @@ class SpaCard extends LitElement {
   // ── Consigne affichée ──
   _targetTemp() {
     const id = this.config.entity_target_temp;
-    if (!id || !this.hass?.states[id]) return null;
-    const domain = id.split('.')[0];
-    if (domain==='climate') {
-      return String(this._attr(id,'temperature') ?? this._state(id));
-    }
-    return this._state(id);
+    if (!this._exists(id)) return null;
+    // Un climate éteint peut ne plus avoir de consigne : ne pas afficher « off° »
+    const v = parseFloat(id.startsWith('climate.') ? this._attr(id,'temperature') : this._state(id));
+    return isNaN(v) ? null : String(v);
   }
 
   // ═══════════════════════════════════════════════
@@ -351,7 +400,7 @@ class SpaCard extends LitElement {
       <div class="home-view">
 
         ${this._renderHeatingControl()}
-        ${this._renderLayzspaStatus()}
+        ${this.config.show_status ? this._renderLayzspaStatus() : ''}
 
         <div class="flex-row-center">
           <div class="side-col">
@@ -365,11 +414,11 @@ class SpaCard extends LitElement {
           </div>
 
           <div class="gauge-container">
-            ${this._exists(c.entity_target_temp) ? html`
-              <div class="temp-btn" role="button" aria-label="Augmenter"
+            ${tTemp !== null ? html`
+              <button class="temp-btn" aria-label="Augmenter"
                    @click=${()=>this._changeTemp(0.5)}>
                 <ha-icon icon="mdi:chevron-up"></ha-icon>
-              </div>` : ''}
+              </button>` : ''}
             <div class="center-gauge">
               <div class="outer-ring"></div>
               <div class="inner-circle">
@@ -380,11 +429,11 @@ class SpaCard extends LitElement {
                   <div class="target-box">CIBLE ${tTemp}°</div>` : ''}
               </div>
             </div>
-            ${this._exists(c.entity_target_temp) ? html`
-              <div class="temp-btn" role="button" aria-label="Diminuer"
+            ${tTemp !== null ? html`
+              <button class="temp-btn" aria-label="Diminuer"
                    @click=${()=>this._changeTemp(-0.5)}>
                 <ha-icon icon="mdi:chevron-down"></ha-icon>
-              </div>` : ''}
+              </button>` : ''}
           </div>
 
           <div class="side-col">
@@ -404,126 +453,111 @@ class SpaCard extends LitElement {
       </div>`;
   }
 
-  // ─── Programmation horaire ───────────────────────────────────
-  _renderSchedule() {
-    const c = this.config;
-    const schedId = c.entity_lz_schedule;
-    if (!schedId || !this.hass?.states[schedId]) return html``;
+  // ─── Formats ─────────────────────────────────────────────────
+  _fmtDuration(hours) {
+    const t = Math.max(1, Math.round(hours * 60));
+    const h = Math.floor(t / 60), m = t % 60;
+    return h ? `${h}h${m ? String(m).padStart(2,'0') : ''}` : `${m} min`;
+  }
 
-    const raw    = this.hass.states[schedId].state; // "HH:MM:SS" ou "HH:MM"
-    const parts  = raw.split(':');
-    const h      = parseInt(parts[0] ?? 0);
-    const m      = parseInt(parts[1] ?? 0);
+  _fmtTime(d) {
+    return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  }
 
-    // Calcul heure de démarrage
-    const calc   = this._calcHeatingTime();
-    let startStr = '';
-    let readyStr = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
-    if (calc && calc !== 0) {
-      const nowD    = new Date();
-      const readyD  = new Date(nowD);
-      readyD.setHours(h, m, 0, 0);
-      if (readyD < nowD) readyD.setDate(readyD.getDate() + 1); // demain
-      const startD  = new Date(readyD.getTime() - calc.timeH * 3600000);
-      startStr = `${String(startD.getHours()).padStart(2,'0')}:${String(startD.getMinutes()).padStart(2,'0')}`;
+  // ─── Programmation : heure voulue + heure de démarrage estimée ──
+  _schedule() {
+    const id = this.config.entity_lz_schedule;
+    const st = id && this.hass.states[id];
+    if (!st) return null;
+    // "HH:MM:SS" ou "AAAA-MM-JJ HH:MM:SS"
+    const m    = /(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(st.state);
+    const h    = m ? Number(m[1]) : 12;
+    const min  = m ? Number(m[2]) : 0;
+    const calc = this._calcHeatingTime();
+    let info = '';
+    if (m && calc === 0) info = 'déjà à température';
+    else if (m && calc) {
+      const now   = new Date();
+      const ready = new Date(now);
+      ready.setHours(h, min, 0, 0);
+      if (ready < now) ready.setDate(ready.getDate() + 1); // demain
+      const start = new Date(ready.getTime() - calc.timeH * 3600000);
+      info = start > now
+        ? `démarrage à ${this._fmtTime(start)}`
+        : `prêt vers ${this._fmtTime(new Date(now.getTime() + calc.timeH * 3600000))}`;
     }
-
-    // Changer l'heure cible
-    const changeTime = (dh, dm) => {
-      let nh = h + dh;
-      let nm = m + dm;
-      if (nm >= 60) { nm -= 60; nh += 1; }
-      if (nm < 0)   { nm += 60; nh -= 1; }
-      nh = ((nh % 24) + 24) % 24;
-      const timeStr = `${String(nh).padStart(2,'0')}:${String(nm).padStart(2,'0')}:00`;
+    const readyStr = m ? `${String(h).padStart(2,'0')}:${String(min).padStart(2,'0')}` : '--:--';
+    const change = (delta) => {
+      const t = (((h * 60 + min + delta) % 1440) + 1440) % 1440;
       this.hass.callService('input_datetime', 'set_datetime', {
-        entity_id: schedId,
-        time: timeStr
+        entity_id: id,
+        time: `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}:00`
       });
     };
-
-    // Activer / désactiver la programmation via un switch dédié (optionnel)
-    const activate = () => {
-      // Notifie visuellement — l'automation HA se charge du déclenchement réel
+    // Simple confirmation : c'est l'automatisation HA qui lance la chauffe (voir README)
+    const confirm = () => {
       this.hass.callService('persistent_notification', 'create', {
         title: '🛁 Spa programmé',
-        message: `Prêt à ${readyStr} — chauffe démarrera à ${startStr || '…'}`,
+        message: `Prêt à ${readyStr}${info ? ` — ${info}` : ''}`,
         notification_id: 'spa_schedule'
       });
     };
-
-    return html`
-      <div class="sched-bar">
-        <ha-icon class="sched-icon" icon="mdi:clock-outline"></ha-icon>
-        <div class="sched-col">
-          <div class="sched-title">Prêt à</div>
-          ${startStr ? html`<div class="sched-start">Démarrage à ${startStr}</div>` : ''}
-        </div>
-        <div class="sched-time-ctrl">
-          <div class="sched-btn" @click=${()=>changeTime(-1,0)}>◂ h</div>
-          <div class="sched-btn" @click=${()=>changeTime(0,-15)}>◂ 15'</div>
-          <div class="sched-val">${readyStr}</div>
-          <div class="sched-btn" @click=${()=>changeTime(0,15)}>15' ▸</div>
-          <div class="sched-btn" @click=${()=>changeTime(1,0)}>h ▸</div>
-        </div>
-        <button class="sched-set-btn" @click=${activate} title="Confirmer la programmation">✓</button>
-      </div>`;
+    return { readyStr, info, change, confirm };
   }
 
-  // ─── Contrôle chauffe : démarrer / arrêter / programmer ────────
+  // ─── État du thermostat ──────────────────────────────────────
+  _heat() {
+    const id = this.config.entity_target_temp;
+    if (!id?.startsWith('climate.') || !this.hass.states[id]) return null;
+    const ok = this._exists(id);
+    const on = ok && ['heat','auto','heat_cool'].includes(this._state(id));
+    const toggle = () => this.hass.callService('climate', 'set_hvac_mode', {
+      entity_id: id, hvac_mode: on ? 'off' : 'heat'
+    });
+    return { ok, on, toggle };
+  }
+
+  // ─── Contrôle chauffe : démarrer / arrêter / consigne ────────
   _renderHeatingControl() {
-    const c   = this.config;
-    const id  = c.entity_target_temp;
-    if (!id || !id.startsWith('climate.')) return html``;
-    if (!this.hass?.states[id]) return html``;
-
-    const hvac    = this.hass.states[id].state;          // 'heat', 'off', 'fan_only'
-    const isOn    = hvac === 'heat';
-    const curTemp = parseFloat(this._waterTemp() ?? 0);
-    const tgtTemp = parseFloat(this._targetTemp() ?? 34);
-    const atTemp  = curTemp >= tgtTemp - 0.5;
-
-    const toggle = () => {
-      this.hass.callService('climate', 'set_hvac_mode', {
-        entity_id: id,
-        hvac_mode: isOn ? 'off' : 'heat'
-      });
-    };
+    const heat = this._heat();
+    if (!heat) return html``;
+    const tgt    = this._targetTemp();
+    const atTemp = parseFloat(this._waterTemp()) >= parseFloat(tgt) - 0.5;
 
     return html`
       <div class="heat-ctrl">
-        <button class="heat-btn ${isOn ? 'heat-on' : 'heat-off'}" @click=${toggle}>
-          <ha-icon icon="${isOn ? 'mdi:radiator' : 'mdi:radiator-off'}"></ha-icon>
-          <span>${isOn ? (atTemp ? 'Maintien' : 'Chauffe ON') : 'Chauffe OFF'}</span>
+        <button class="heat-btn ${heat.on ? 'heat-on' : 'heat-off'}" ?disabled=${!heat.ok} @click=${heat.toggle}>
+          <ha-icon icon="${heat.on ? 'mdi:radiator' : 'mdi:radiator-off'}"></ha-icon>
+          <span>${!heat.ok ? 'Indisponible' : heat.on ? (atTemp ? 'Maintien' : 'Chauffe ON') : 'Chauffe OFF'}</span>
         </button>
-        <div class="heat-temps">
-          <div class="heat-t-btn" @click=${()=>this._changeTemp(-1)}>
-            <ha-icon icon="mdi:minus"></ha-icon>
-          </div>
-          <div class="heat-target">${tgtTemp}°</div>
-          <div class="heat-t-btn" @click=${()=>this._changeTemp(1)}>
-            <ha-icon icon="mdi:plus"></ha-icon>
-          </div>
-        </div>
+        ${tgt !== null ? html`
+          <div class="heat-temps">
+            <button class="heat-t-btn" aria-label="Baisser la consigne" @click=${()=>this._changeTemp(-1)}>
+              <ha-icon icon="mdi:minus"></ha-icon>
+            </button>
+            <div class="heat-target">${tgt}°</div>
+            <button class="heat-t-btn" aria-label="Monter la consigne" @click=${()=>this._changeTemp(1)}>
+              <ha-icon icon="mdi:plus"></ha-icon>
+            </button>
+          </div>` : ''}
       </div>`;
   }
 
-  // ─── Calcul du temps de chauffe réel basé sur 500 L et puissance mesurée ───
+  // ─── Calcul du temps de chauffe (volume, puissance, pertes) ───
   _calcHeatingTime() {
     const c = this.config;
-    const volume     = Number(c.lz_volume   ?? 500);   // litres
-    const lossRatio  = Number(c.lz_heat_loss ?? 30) / 100; // % → fraction
-    const efficiency = 1 - lossRatio;                  // ex. 0.70
+    const volume     = Number(c.lz_volume) || 500;                               // litres
+    const lossRatio  = Math.min(90, Math.max(0, Number(c.lz_heat_loss ?? 30))) / 100;
+    const efficiency = 1 - lossRatio;                                            // ex. 0.70
 
-    // Puissance effective : config > sensor temps réel > défaut 1942 W
-    let powerW = Number(c.lz_power_w ?? 0);
-    if (!powerW && this._exists(c.main_cons_entity)) {
-      const unit = this._attr(c.main_cons_entity, 'unit_of_measurement') ?? '';
-      const raw  = parseFloat(this._state(c.main_cons_entity));
-      // Convertir kW → W si besoin
-      powerW = unit.toLowerCase().includes('kw') ? raw * 1000 : raw;
+    // Puissance : config > sonde en W/kW si le chauffage tourne > défaut 1942 W
+    let powerW = Number(c.lz_power_w) || 0;
+    if (!powerW) {
+      const unit = String(this._attr(c.main_cons_entity, 'unit_of_measurement') ?? '').toLowerCase();
+      const raw  = this._num(c.main_cons_entity) ?? 0;
+      const w    = unit === 'kw' ? raw * 1000 : unit === 'w' ? raw : 0;
+      powerW = w >= 500 ? w : 1942;
     }
-    if (!powerW || isNaN(powerW)) powerW = 1942;
 
     // Températures
     const curTemp = parseFloat(this._waterTemp() ?? NaN);
@@ -554,32 +588,22 @@ class SpaCard extends LitElement {
     // ── Calcul du temps réel basé sur physique ──
     const calc = this._calcHeatingTime();
 
-    let icon, label, cls, timeStr = '';
+    let icon, label, cls;
     if (!connected) {
       icon='mdi:wifi-off';    label='Déconnecté';  cls='lz-disconnected';
     } else if (ready || (calc !== null && calc === 0)) {
       icon='mdi:hot-tub';     label='Prêt !';       cls='lz-ready';
     } else if (heating) {
-      if (calc !== null && calc !== 0) {
-        const h   = Math.floor(calc.timeH);
-        const min = Math.round((calc.timeH - h) * 60);
-        timeStr   = h > 0
-          ? `${h}h${min > 0 ? min.toString().padStart(2,'0') : ''}  restantes`
-          : `${min} min restantes`;
-        label = `En chauffe — ${timeStr}`;
+      if (calc) {
+        label = `En chauffe — ${this._fmtDuration(calc.timeH)} restantes`;
       } else {
         label = 'En chauffe…';
       }
       icon='mdi:radiator'; cls='lz-heating';
     } else {
       // En veille mais on indique quand même le temps nécessaire
-      if (calc !== null && calc !== 0) {
-        const h   = Math.floor(calc.timeH);
-        const min = Math.round((calc.timeH - h) * 60);
-        timeStr   = h > 0
-          ? `${h}h${min > 0 ? min.toString().padStart(2,'0') : ''} pour ${calc.tgtTemp}°`
-          : `${min} min pour ${calc.tgtTemp}°`;
-        label = `En veille — ${timeStr}`;
+      if (calc) {
+        label = `En veille — ${this._fmtDuration(calc.timeH)} pour ${calc.tgtTemp}°`;
       } else {
         label = 'En veille';
       }
@@ -605,7 +629,8 @@ class SpaCard extends LitElement {
   _renderFooterRow() {
     const c = this.config;
     const hasCons = this._exists(c.main_cons_entity);
-    const hasEnergy = this._exists(c.entity_lz_energy);
+    const energy    = this._num(c.entity_lz_energy);
+    const hasEnergy = energy !== null;
     if (!hasCons && !hasEnergy) return html``;
 
     return html`
@@ -618,7 +643,7 @@ class SpaCard extends LitElement {
         ${hasEnergy ? html`
           <div class="footer-pill">
             <ha-icon icon="mdi:flash"></ha-icon>
-            <span>${parseFloat(this._state(c.entity_lz_energy)).toFixed(2)} kWh</span>
+            <span>${energy.toFixed(2)} ${this._attr(c.entity_lz_energy,'unit_of_measurement')??'kWh'}</span>
           </div>` : ''}
       </div>`;
   }
@@ -626,13 +651,13 @@ class SpaCard extends LitElement {
   // ─── Alertes maintenance filtre / chlore + boutons reset ────────
   _renderMaintenance() {
     const c = this.config;
-    const filterAge  = this._exists(c.entity_lz_filter)   ? parseFloat(this._state(c.entity_lz_filter))   : null;
-    const chloreAge  = this._exists(c.entity_lz_chlorine) ? parseFloat(this._state(c.entity_lz_chlorine)) : null;
-    const filterMax  = Number(c.lz_filter_max  ?? 60);
-    const chloreMax  = Number(c.lz_chlorine_max ?? 14);
+    const filterAge  = this._num(c.entity_lz_filter);
+    const chloreAge  = this._num(c.entity_lz_chlorine);
+    const filterMax  = Number(c.lz_filter_max)   || 60;
+    const chloreMax  = Number(c.lz_chlorine_max) || 14;
 
-    const hasResetF = !!c.entity_lz_reset_filter;
-    const hasResetC = !!c.entity_lz_reset_chlore;
+    const hasResetF = !!this.hass.states[c.entity_lz_reset_filter];
+    const hasResetC = !!this.hass.states[c.entity_lz_reset_chlore];
 
     if (filterAge === null && chloreAge === null) return html``;
 
@@ -652,9 +677,8 @@ class SpaCard extends LitElement {
             <div class="maint-head">
               <ha-icon icon="mdi:air-filter"></ha-icon>
               <span>Filtre</span>
-              ${filterWarn ? html`<span class="maint-badge">À changer</span>` : ''}
               ${hasResetF ? html`
-                <button class="maint-reset-btn" title="Filtre changé — remettre à zéro"
+                <button class="maint-reset-btn" title="Filtre changé — remettre à zéro" aria-label="Filtre changé — remettre à zéro"
                   @click=${() => pressReset(c.entity_lz_reset_filter)}>
                   ✓
                 </button>` : ''}
@@ -663,16 +687,15 @@ class SpaCard extends LitElement {
               <div class="maint-fill ${filterWarn?'maint-fill-warn':''}"
                    style="width:${filterPct}%"></div>
             </div>
-            <div class="maint-val">${Math.round(filterAge)} j / ${filterMax} j</div>
+            <div class="maint-val">${filterWarn ? html`<span class="maint-badge">À changer</span>` : ''}${Math.round(filterAge)} j / ${filterMax} j</div>
           </div>` : ''}
         ${chloreAge !== null ? html`
           <div class="maint-item ${chloreWarn ? 'maint-warn' : ''}">
             <div class="maint-head">
               <ha-icon icon="mdi:flask-outline"></ha-icon>
               <span>Chlore</span>
-              ${chloreWarn ? html`<span class="maint-badge">À renouveler</span>` : ''}
               ${hasResetC ? html`
-                <button class="maint-reset-btn" title="Chlore renouvelé — remettre à zéro"
+                <button class="maint-reset-btn" title="Chlore renouvelé — remettre à zéro" aria-label="Chlore renouvelé — remettre à zéro"
                   @click=${() => pressReset(c.entity_lz_reset_chlore)}>
                   ✓
                 </button>` : ''}
@@ -681,7 +704,7 @@ class SpaCard extends LitElement {
               <div class="maint-fill ${chloreWarn?'maint-fill-warn':''}"
                    style="width:${chlorePct}%"></div>
             </div>
-            <div class="maint-val">${Math.round(chloreAge)} j / ${chloreMax} j</div>
+            <div class="maint-val">${chloreWarn ? html`<span class="maint-badge">À renouveler</span>` : ''}${Math.round(chloreAge)} j / ${chloreMax} j</div>
           </div>` : ''}
       </div>`;
   }
@@ -689,12 +712,13 @@ class SpaCard extends LitElement {
   // ─── Capteur inondation ───────────────────────────────────────
   _renderFlood() {
     const c = this.config;
-    const hasAny = this._exists(c.entity_water_leak)||this._exists(c.entity_tamper)||this._exists(c.entity_flood_bat);
+    const lost   = this._lost(c.entity_water_leak);
+    const hasAny = lost||this._exists(c.entity_water_leak)||this._exists(c.entity_tamper)||this._exists(c.entity_flood_bat);
     if (!hasAny) return html``;
 
     const leak   = this._state(c.entity_water_leak) === 'on';
     const tamper = this._state(c.entity_tamper)      === 'on';
-    const bat    = this._exists(c.entity_flood_bat)  ? parseFloat(this._state(c.entity_flood_bat)) : null;
+    const bat    = this._num(c.entity_flood_bat);
     const alerting = leak || tamper;
     const batLow = bat !== null && bat < 20;
     const batIcon = bat===null ? 'mdi:battery-unknown'
@@ -706,11 +730,11 @@ class SpaCard extends LitElement {
       : 'mdi:battery-alert';
 
     return html`
-      <div class="flood-bar ${alerting?'flood-alert':'flood-ok'}">
+      <div class="flood-bar ${alerting?'flood-alert':lost?'flood-lost':'flood-ok'}">
         <div class="flood-left">
-          <ha-icon icon="${leak?'mdi:water-alert':'mdi:water-check'}"
+          <ha-icon icon="${leak?'mdi:water-alert':lost?'mdi:water-off':'mdi:water-check'}"
                    class="flood-icon ${leak?'flood-icon-alert':''}"></ha-icon>
-          <span class="flood-label">${leak?'FUITE DÉTECTÉE !':'Pas de fuite'}</span>
+          <span class="flood-label">${leak?'FUITE DÉTECTÉE !':tamper?'SABOTAGE DÉTECTÉ !':lost?'Capteur de fuite muet':this._exists(c.entity_water_leak)?'Pas de fuite':'Capteur OK'}</span>
         </div>
         <div class="flood-right">
           ${this._exists(c.entity_tamper) ? html`
@@ -743,7 +767,7 @@ class SpaCard extends LitElement {
       {id:c.entity_orp,  key:'orp',  label:'ORP', icon:'mdi:lightning-bolt',  min:n(c.orp_min),  max:n(c.orp_max),  u:'mV' },
       {id:c.entity_tds,  key:'tds',  label:'TDS', icon:'mdi:water-percent',   min:n(c.tds_min),  max:n(c.tds_max),  u:'ppm'},
       {id:c.entity_salt, key:'salt', label:'SEL', icon:'mdi:shaker-outline',  min:n(c.salt_min), max:n(c.salt_max), u:'ppm'}
-    ].filter(s => this._exists(s.id));
+    ].filter(s => this._num(s.id) !== null);
     return html`
       <div class="chem-list">
         ${sensors.map(s => this._chemGauge(s, DISPLAY[s.key]))}
@@ -751,15 +775,18 @@ class SpaCard extends LitElement {
   }
 
   _chemGauge(s, d) {
-    const val    = parseFloat(this._state(s.id));
+    const val    = this._num(s.id);
     const hasR   = s.min!==undefined && s.max!==undefined && !isNaN(s.min) && !isNaN(s.max);
     const tooLow = hasR && val < s.min;
     const tooHigh= hasR && val > s.max;
     const oor    = tooLow||tooHigh;
-    const toPos  = v => Math.min(100,Math.max(0,(v-d.lo)/(d.hi-d.lo)*100));
+    // L'échelle s'élargit si les seuils configurés en sortent
+    const lo = hasR ? Math.min(d.lo, s.min) : d.lo;
+    const hi = hasR ? Math.max(d.hi, s.max) : d.hi;
+    const toPos  = v => Math.min(100,Math.max(0,(v-lo)/(hi-lo)*100));
     const cp     = toPos(val);
-    const mnP    = hasR ? toPos(s.min) : 20;
-    const mxP    = hasR ? toPos(s.max) : 80;
+    const mnP    = hasR ? toPos(s.min) : 0;
+    const mxP    = hasR ? toPos(s.max) : 100;
     const cc     = oor ? '#ff9800' : '#00f9f9';
     const slabel = tooLow ? 'TROP BAS' : tooHigh ? 'TROP HAUT' : 'OK';
     return html`
@@ -770,14 +797,14 @@ class SpaCard extends LitElement {
             <span class="cg-label">${s.label}</span>
           </div>
           <div class="cg-val">${val.toFixed(d.dec)}<span class="cg-unit">${s.u}</span></div>
-          <div class="cg-status ${oor?'cs-warn':'cs-ok'}">${slabel}</div>
+          ${hasR ? html`<div class="cg-status ${oor?'cs-warn':'cs-ok'}">${slabel}</div>` : ''}
         </div>
         <div class="cg-track-wrap">
           <div class="cg-track">
-            <div class="cg-zone cg-danger" style="left:0%;width:${mnP}%"></div>
-            <div class="cg-zone cg-ok"     style="left:${mnP}%;width:${mxP-mnP}%"></div>
-            <div class="cg-zone cg-danger" style="left:${mxP}%;width:${100-mxP}%"></div>
             ${hasR ? html`
+              <div class="cg-zone cg-danger" style="left:0%;width:${mnP}%"></div>
+              <div class="cg-zone cg-ok"     style="left:${mnP}%;width:${mxP-mnP}%"></div>
+              <div class="cg-zone cg-danger" style="left:${mxP}%;width:${100-mxP}%"></div>
               <div class="cg-sep" style="left:${mnP}%"></div>
               <div class="cg-sep" style="left:${mxP}%"></div>` : ''}
             <div class="cg-cursor" style="left:${cp}%;background:${cc};box-shadow:0 0 8px ${cc}80;">
@@ -796,6 +823,14 @@ class SpaCard extends LitElement {
   // ═══════════════════════════════════════════════
   //  INTERRUPTEURS
   // ═══════════════════════════════════════════════
+  // Un bouton jamais pressé a l'état « unknown » : il reste utilisable
+  _usable(id) {
+    const st = id && this.hass.states[id];
+    if (!st) return false;
+    return ['button','input_button','scene','script'].includes(id.split('.')[0])
+      ? st.state !== 'unavailable' : this._exists(id);
+  }
+
   _renderSwitches() {
     const c = this.config;
     const ICONS = {
@@ -808,25 +843,27 @@ class SpaCard extends LitElement {
     };
     const sws = Array.from({length:10},(_,i)=>({
       id:c[`switch_${i+1}`], n:c[`name_switch_${i+1}`]
-    })).filter(s => this._exists(s.id));
+    })).filter(s => this._usable(s.id));
     return html`
       <div class="sw-grid">
         ${sws.map(s => {
-          const isOn = this._state(s.id)==='on';
-          const icon = ICONS[s.id] ?? (isOn?'mdi:power':'mdi:power-off');
           const domain = s.id.split('.')[0];
-          const isBtn  = domain === 'button';
-          const onClick = isBtn
-            ? () => this.hass.callService('button','press',{entity_id:s.id})
-            : () => this.hass.callService('homeassistant','toggle',{entity_id:s.id});
-          const btnIcon = isBtn ? 'mdi:gesture-tap-button' : icon;
+          const isBtn  = ['button','input_button','scene','script'].includes(domain);
+          const isOn   = !isBtn && ['on','unlocked','open','heat'].includes(this._state(s.id));
+          const icon   = isBtn ? 'mdi:gesture-tap-button'
+            : ICONS[s.id] ?? (isOn?'mdi:power':'mdi:power-off');
+          const [dom, srv] = domain==='button' || domain==='input_button' ? [domain,'press']
+            : isBtn ? [domain,'turn_on']
+            : domain==='lock' ? ['lock', isOn?'lock':'unlock']
+            : ['homeassistant','toggle'];
+          const onClick = () => this.hass.callService(dom, srv, { entity_id:s.id });
           return html`
-            <div class="sw-card ${isOn&&!isBtn?'active':''}" role="button"
-                 aria-label="${s.n||'Bouton'}"
+            <button class="sw-card ${isOn?'active':''}"
+                 aria-label="${s.n||this._attr(s.id,'friendly_name')||'Bouton'}"
                  @click=${onClick}>
-              <ha-icon icon="${btnIcon}"></ha-icon>
-              <span>${s.n||'Bouton'}</span>
-            </div>`;
+              <ha-icon icon="${icon}"></ha-icon>
+              <span>${s.n||this._attr(s.id,'friendly_name')||'Bouton'}</span>
+            </button>`;
         })}
       </div>`;
   }
@@ -834,165 +871,99 @@ class SpaCard extends LitElement {
   // ═══════════════════════════════════════════════
   //  CAMÉRA + PROGRAMMATION (layout côte à côte)
   // ═══════════════════════════════════════════════
+  _image(fit) {
+    const c = this.config;
+    const pos = fit === 'cover' && (c.cam_x || c.cam_y)
+      ? `transform:translate(${Number(c.cam_x)||0}px,${Number(c.cam_y)||0}px)` : '';
+    return html`
+      <hui-image .hass=${this.hass} .cameraImage=${c.entity_camera} .cameraView=${'live'}
+                 .fitMode=${fit} style="${pos}"></hui-image>`;
+  }
+
+  // Hors de ha-card et dans la couche supérieure du navigateur : vrai plein écran
+  _renderCamModal() {
+    if (!this._camExpanded || !this._exists(this.config.entity_camera)) return '';
+    const close = () => { this._camExpanded = false; };
+    return html`
+      <dialog class="cam-modal" @close=${close}>
+        <button class="cam-modal-close" aria-label="Fermer" @click=${close}>✕</button>
+        ${this._image('contain')}
+      </dialog>`;
+  }
+
   _renderCamera() {
-    const c        = this.config;
-    const rad      = c.cam_radius || 14;
-    // Taille caméra configurable — la prog prend le reste
-    const camW     = c.cam_w_px ? `${c.cam_w_px}px` : '50%';   // largeur fixe ou 50%
-    const camH     = c.cam_h_px ? `${c.cam_h_px}px` : '100%';  // hauteur fixe ou auto
-    const schedId  = c.entity_lz_schedule;
-    const hasSched = schedId && this.hass?.states[schedId];
-    const calc     = this._calcHeatingTime();
-    const curTemp  = parseFloat(this._waterTemp() ?? 0);
-    const tgtTemp  = parseFloat(this._targetTemp() ?? 34);
-    const isHeating= this._state(c.entity_lz_heater) === 'on';
-    const isReady  = this._state(c.entity_lz_ready)  === 'on';
-
-    // Durée formatée
-    let timeStr = '';
-    if (calc && calc !== 0) {
-      const hh = Math.floor(calc.timeH);
-      const mm = Math.round((calc.timeH - hh) * 60);
-      timeStr  = hh > 0 ? `${hh}h${mm > 0 ? mm.toString().padStart(2,'0') : ''}` : `${mm} min`;
-    }
-
-    // Heure prêt + démarrage
-    let readyStr = '--:--', startStr = '--:--';
-    if (hasSched) {
-      const raw   = this.hass.states[schedId].state;
-      const parts = raw.split(':');
-      const rh    = parseInt(parts[0] ?? 0);
-      const rm    = parseInt(parts[1] ?? 0);
-      readyStr    = `${String(rh).padStart(2,'0')}:${String(rm).padStart(2,'0')}`;
-      if (calc && calc !== 0) {
-        const nowD   = new Date();
-        const readyD = new Date(nowD);
-        readyD.setHours(rh, rm, 0, 0);
-        if (readyD < nowD) readyD.setDate(readyD.getDate() + 1);
-        const startD = new Date(readyD.getTime() - calc.timeH * 3600000);
-        startStr = `${String(startD.getHours()).padStart(2,'0')}:${String(startD.getMinutes()).padStart(2,'0')}`;
-      }
-    }
-
-    const changeTime = (dh, dm) => {
-      if (!hasSched) return;
-      const raw   = this.hass.states[schedId].state;
-      const parts = raw.split(':');
-      let nh = parseInt(parts[0] ?? 0) + dh;
-      let nm = parseInt(parts[1] ?? 0) + dm;
-      if (nm >= 60) { nm -= 60; nh += 1; }
-      if (nm < 0)   { nm += 60; nh -= 1; }
-      nh = ((nh % 24) + 24) % 24;
-      this.hass.callService('input_datetime', 'set_datetime', {
-        entity_id: schedId,
-        time: `${String(nh).padStart(2,'0')}:${String(nm).padStart(2,'0')}:00`
-      });
-    };
-
-    const activateSched = () => {
-      this.hass.callService('persistent_notification', 'create', {
-        title: '🛁 Spa programmé',
-        message: `Prêt à ${readyStr} — chauffe à ${startStr}`,
-        notification_id: 'spa_schedule'
-      });
-    };
-
-    const toggleHeat = () => {
-      const id   = c.entity_target_temp;
-      const hvac = this.hass.states[id]?.state;
-      this.hass.callService('climate', 'set_hvac_mode', {
-        entity_id: id, hvac_mode: hvac === 'heat' ? 'off' : 'heat'
-      });
-    };
-
-    // ── Modal plein écran caméra ──
-    const camModal = this._camExpanded ? html`
-      <div class="cam-modal" @click=${()=>{ this._camExpanded = false; }}>
-        <div class="cam-modal-inner" @click=${(e)=>e.stopPropagation()}>
-          <button class="cam-modal-close" @click=${()=>{ this._camExpanded = false; }}>✕</button>
-          ${this._exists(c.entity_camera) ? html`
-            <hui-image .hass=${this.hass} .cameraImage=${c.entity_camera}
-                       cameraView="live" style="width:100%;height:100%;object-fit:contain;">
-            </hui-image>` : ''}
-        </div>
-      </div>` : '';
+    const c         = this.config;
+    const rad       = c.cam_radius ?? 14;
+    const camW      = c.cam_w_px ? `${c.cam_w_px}px` : '50%';
+    const camH      = c.cam_h_px ? `${c.cam_h_px}px` : '100%';
+    const sched     = this._schedule();
+    const heat      = this._heat();
+    const calc      = this._calcHeatingTime();
+    const isHeating = this._state(c.entity_lz_heater) === 'on';
+    const isReady   = this._state(c.entity_lz_ready)  === 'on';
+    const offline   = this._lost(c.entity_lz_ready) || this._lost(c.entity_lz_heater);
 
     return html`
-      ${camModal}
       <div class="cam-split">
-
-        <!-- ── Gauche : caméra ── -->
-        <div class="cam-left" style="flex:0 0 ${camW};min-height:${camH};">
-          <div class="cam-crop-side" style="border-radius:${rad}px;width:100%;height:${camH};"
-               @click=${()=>{ this._camExpanded = true; }}>
+        ${c.entity_camera ? html`
+          <div class="cam-left" style="flex:0 1 ${camW};">
             ${this._exists(c.entity_camera) ? html`
-              <hui-image .hass=${this.hass} .cameraImage=${c.entity_camera}
-                         cameraView="live">
-              </hui-image>` : html`
-              <div class="cam-unavailable">
+              <button class="cam-crop-side" style="border-radius:${rad}px;height:${camH};"
+                      aria-label="Agrandir la caméra" @click=${()=>{ this._camExpanded = true; }}>
+                ${this._image('cover')}
+                <span class="cam-expand-hint"><ha-icon icon="mdi:fullscreen"></ha-icon></span>
+              </button>` : html`
+              <div class="cam-crop-side cam-unavailable" style="border-radius:${rad}px;height:${camH};">
                 <ha-icon icon="mdi:camera-off"></ha-icon>
                 <span>Caméra indisponible</span>
               </div>`}
-            <div class="cam-expand-hint">
-              <ha-icon icon="mdi:fullscreen"></ha-icon>
-            </div>
-          </div>
-        </div>
+          </div>` : ''}
 
-        <!-- ── Droite : programmation ── -->
         <div class="prog-right">
-
-          <!-- Statut -->
           <div class="prog-status-row">
             <span class="prog-status-pill ${isReady?'ps-ready':isHeating?'ps-heat':'ps-idle'}">
-              ${isReady ? '✓ Prêt' : isHeating ? '🔥 Chauffe' : '⏸ Veille'}
+              ${offline ? 'Hors ligne' : isReady ? '✓ Prêt' : isHeating ? '🔥 Chauffe' : '⏸ Veille'}
             </span>
           </div>
 
-          <!-- Températures -->
           <div class="prog-temps-mini">
-            <span class="ptm-val">${curTemp}°</span>
+            <span class="ptm-val">${this._waterTemp() ?? '--'}°</span>
             <span class="ptm-arr">→</span>
-            <span class="ptm-val ptm-accent">${tgtTemp}°</span>
-            ${timeStr ? html`<span class="ptm-dur">${timeStr}</span>` : ''}
+            <span class="ptm-val ptm-accent">${this._targetTemp() ?? '--'}°</span>
+            ${calc ? html`<span class="ptm-dur">${this._fmtDuration(calc.timeH)}</span>` : ''}
           </div>
 
-          <!-- Sélecteur heure -->
-          ${hasSched ? html`
+          ${sched ? html`
             <div class="prog-time-mini">
               <div class="ptm-label">Prêt à</div>
+              <div class="prog-time-display">${sched.readyStr}</div>
               <div class="ptm-row">
-                <button class="prog-adj-btn" @click=${()=>changeTime(-1,0)}>−h</button>
-                <button class="prog-adj-btn" @click=${()=>changeTime(0,-15)}>−15'</button>
-                <div class="prog-time-display">${readyStr}</div>
-                <button class="prog-adj-btn" @click=${()=>changeTime(0,15)}>+15'</button>
-                <button class="prog-adj-btn" @click=${()=>changeTime(1,0)}>+h</button>
+                <button class="prog-adj-btn" aria-label="Une heure plus tôt" @click=${()=>sched.change(-60)}>−1h</button>
+                <button class="prog-adj-btn" aria-label="15 minutes plus tôt" @click=${()=>sched.change(-15)}>−15</button>
+                <button class="prog-adj-btn" aria-label="15 minutes plus tard" @click=${()=>sched.change(15)}>+15</button>
+                <button class="prog-adj-btn" aria-label="Une heure plus tard" @click=${()=>sched.change(60)}>+1h</button>
               </div>
-              <div class="prog-start-mini">
-                ▶ démarrage à <strong>${startStr}</strong>
-              </div>
+              ${sched.info ? html`<div class="prog-start-mini">${sched.info}</div>` : ''}
             </div>` : ''}
 
-          <!-- Actions -->
           <div class="prog-actions-mini">
-            <button class="prog-action-btn ${isHeating?'pab-on':'pab-off'}"
-                    @click=${toggleHeat}>
-              <ha-icon icon="${isHeating?'mdi:radiator':'mdi:radiator-off'}"></ha-icon>
-              ${isHeating ? 'Stop' : 'Chauffer'}
-            </button>
-            ${hasSched ? html`
-              <button class="prog-action-btn pab-sched" @click=${activateSched}>
+            ${heat ? html`
+              <button class="prog-action-btn ${heat.on?'pab-on':'pab-off'}" ?disabled=${!heat.ok} @click=${heat.toggle}>
+                <ha-icon icon="${heat.on?'mdi:radiator':'mdi:radiator-off'}"></ha-icon>
+                ${!heat.ok ? 'Indisponible' : heat.on ? 'Arrêter la chauffe' : 'Chauffer'}
+              </button>` : ''}
+            ${sched ? html`
+              <button class="prog-action-btn pab-sched" ?disabled=${sched.readyStr==='--:--'} @click=${sched.confirm}>
                 <ha-icon icon="mdi:alarm-check"></ha-icon>
-                ${readyStr}
+                Confirmer ${sched.readyStr}
               </button>` : ''}
           </div>
-
         </div>
       </div>`;
   }
 
-    _renderTab() {
-    switch (this._tab) {
+  _renderTab(tab) {
+    switch (tab) {
       case 'home': return this._renderHome();
       case 'chem': return this._renderChem();
       case 'sw':   return this._renderSwitches();
@@ -1005,37 +976,48 @@ class SpaCard extends LitElement {
     const c    = this.config;
     const blur = c.blur_amount !== undefined ? c.blur_amount : 15;
     const nav  = [{id:'home',i:'mdi:home-variant',label:'Accueil'}];
-    if (this._exists(c.entity_camera))
-      nav.push({id:'cam', i:'mdi:camera',             label:'Caméra'});
-    if ([c.entity_ph,c.entity_orp,c.entity_tds,c.entity_salt].some(id=>this._exists(id)))
+    // La programmation est dans cet onglet : il doit rester accessible sans caméra
+    if (this.hass.states[c.entity_camera] || this.hass.states[c.entity_lz_schedule])
+      nav.push(c.entity_camera
+        ? {id:'cam', i:'mdi:camera',         label:'Caméra'}
+        : {id:'cam', i:'mdi:calendar-clock', label:'Programme'});
+    if ([c.entity_ph,c.entity_orp,c.entity_tds,c.entity_salt].some(id=>this._num(id)!==null))
       nav.push({id:'chem',i:'mdi:flask-round-bottom', label:'Chimie'});
-    if (Array.from({length:10},(_,i)=>c[`switch_${i+1}`]).some(id=>this._exists(id)))
+    if (Array.from({length:10},(_,i)=>c[`switch_${i+1}`]).some(id=>this._usable(id)))
       nav.push({id:'sw',  i:'mdi:tune-vertical',      label:'Équipements'});
-    if (!nav.find(n=>n.id===this._tab)) this._tab='home';
+    const tab = nav.some(n=>n.id===this._tab) ? this._tab : 'home';
+    const bg  = String(c.background_image||'/local/sparond2.png').replace(/["'\\()\s]/g, encodeURIComponent)
+      .replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');
 
     return html`
       <ha-card style="height:${c.card_height||'640px'};">
-        <div class="bg" style="background-image:url('${c.background_image||'/local/sparond2.png'}');">
+        <div class="bg" style="background-image:url('${bg}'),linear-gradient(160deg,#12303a,#05080c);">
           <div class="overlay"
                style="backdrop-filter:blur(${blur}px);-webkit-backdrop-filter:blur(${blur}px);">
             <div class="header">${c.card_title||'MY SPA'}</div>
-            <div class="main-content">${this._renderTab()}</div>
+            <div class="main-content">${this._renderTab(tab)}</div>
             ${nav.length>1 ? html`
               <nav class="nav" aria-label="Navigation">
                 ${nav.map(n=>html`
-                  <ha-icon class="${this._tab===n.id?'active':''}"
-                           icon="${n.i}" title="${n.label}"
-                           role="button" aria-label="${n.label}"
-                           @click=${()=>{ this._tab=n.id; }}>
-                  </ha-icon>`)}
+                  <button class="${tab===n.id?'active':''}" aria-current="${tab===n.id}"
+                          @click=${()=>{ this._tab=n.id; }}>
+                    <ha-icon icon="${n.i}"></ha-icon>
+                    <span>${n.label}</span>
+                  </button>`)}
               </nav>` : ''}
           </div>
         </div>
-      </ha-card>`;
+      </ha-card>
+      ${this._renderCamModal()}`;
   }
 
   static styles = css`
     :host { --accent:#00f9f9; --glass:rgba(255,255,255,.08); --warn:#ff9800; }
+
+    * { box-sizing:border-box; }
+    button { font-family:inherit; color:inherit; }
+    button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    button:disabled { opacity:.6; cursor:not-allowed; }
 
     ha-card { border-radius:30px; overflow:hidden; background:#000; color:#fff; border:none; }
     .bg     { background-size:cover; background-position:center; height:100%; width:100%; }
@@ -1044,27 +1026,21 @@ class SpaCard extends LitElement {
       background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.85) 100%);
       display:flex; flex-direction:column; padding:12px 16px 14px; box-sizing:border-box;
     }
-    .header { text-align:center; opacity:.4; font-size:10px; letter-spacing:3px; margin-bottom:2px; }
-    .main-content { flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
+    .header { text-align:center; opacity:.85; font-size:12px; letter-spacing:3px; margin-bottom:2px; }
+    .main-content { flex:1; display:flex; align-items:safe center; justify-content:center; overflow:hidden auto; position:relative; min-height:0; container-type:inline-size; }
 
-    /* ── Statut LayZSpa ── */
-    .lz-status {
-      width:100%; display:none !important; align-items:center; gap:8px;
-      padding:7px 14px; border-radius:14px; box-sizing:border-box;
-      margin-bottom:7px; border:1px solid; font-size:11px; font-weight:500;
-      letter-spacing:.3px; transition:all .4s;
-    }
+    /* ── Statut LayZSpa (option show_status) ── */
     .lz-icon { --mdc-icon-size:18px; }
     .lz-label { flex:1; }
-    .lz-wifi  { --mdc-icon-size:14px; opacity:.5; }
+    .lz-wifi  { --mdc-icon-size:14px; opacity:.85; }
     .lz-ready       { background:rgba(52,211,153,.12);  border-color:rgba(52,211,153,.4);  color:#34d399; }
     .lz-heating     { background:rgba(251,146,60,.1);   border-color:rgba(251,146,60,.35); color:#fb923c; }
-    .lz-standby     { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1); color:rgba(255,255,255,.4); }
+    .lz-standby     { background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.1); color:rgba(255,255,255,.85); }
     .lz-disconnected{ background:rgba(255,80,80,.1);    border-color:rgba(255,80,80,.4);   color:#f87171; }
 
     /* ── Accueil ── */
     .home-view {
-      width:100%; height:100%; display:flex; flex-direction:column;
+      width:100%; min-height:100%; display:flex; flex-direction:column;
       align-items:center; justify-content:flex-start; padding-top:4px; gap:0;
     }
 
@@ -1097,9 +1073,9 @@ class SpaCard extends LitElement {
       width:100%; box-sizing:border-box;
     }
     .val-big   { font-size:22px; font-weight:300; text-shadow:0 1px 6px rgba(0,0,0,1); }
-    .label-tiny{ font-size:8px; opacity:.55; text-align:center; letter-spacing:1.5px; font-weight:500; }
+    .label-tiny{ font-size:12px; opacity:.85; text-align:center; letter-spacing:.5px; font-weight:500; }
     .hum-pill  {
-      font-size:9px; color:var(--accent); font-weight:600;
+      font-size:12px; color:var(--accent); font-weight:600;
       background:rgba(0,0,0,.6); padding:3px 8px;
       border-radius:8px; margin-top:4px; border:1px solid rgba(0,249,249,.25);
     }
@@ -1121,14 +1097,14 @@ class SpaCard extends LitElement {
       box-shadow:0 0 20px rgba(0,0,0,.8), inset 0 0 20px rgba(0,0,0,.4);
     }
     .water-val   { font-size:44px; font-weight:100; color:var(--accent); line-height:1; text-shadow:0 0 20px rgba(0,249,249,.5); }
-    .water-label { font-size:9px; opacity:.5; letter-spacing:2px; font-weight:500; }
+    .water-label { font-size:12px; opacity:.85; letter-spacing:2px; font-weight:500; }
     .target-box  {
       margin-top:5px; background:rgba(0,0,0,.7);
-      padding:3px 10px; border-radius:10px; font-size:11px;
+      padding:3px 10px; border-radius:10px; font-size:12px;
       font-weight:600; border:1px solid rgba(0,249,249,.2); color:rgba(255,255,255,.85);
     }
     .temp-btn {
-      width:34px; height:34px; border-radius:50%; background:rgba(0,0,0,.7);
+      width:48px; height:48px; padding:0; color:#fff; border-radius:50%; background:rgba(0,0,0,.7);
       display:flex; align-items:center; justify-content:center;
       cursor:pointer; border:1px solid rgba(255,255,255,.2); transition:background .2s,border-color .2s;
     }
@@ -1139,7 +1115,7 @@ class SpaCard extends LitElement {
     .footer-row { display:flex; gap:6px; margin-top:7px; flex-wrap:wrap; justify-content:center; }
     .footer-pill {
       background:rgba(0,0,0,.65); padding:5px 12px; border-radius:12px;
-      display:flex; align-items:center; gap:6px; font-size:11px; font-weight:500;
+      display:flex; align-items:center; gap:6px; font-size:12px; font-weight:500;
       border:1px solid rgba(255,255,255,.12);
       text-shadow:0 1px 3px rgba(0,0,0,.8);
     }
@@ -1154,17 +1130,17 @@ class SpaCard extends LitElement {
     .maint-item.maint-warn { border-color:rgba(255,152,0,.6); background:rgba(20,8,0,.8); }
     .maint-head {
       display:flex; align-items:center; gap:5px;
-      font-size:10px; font-weight:600; opacity:.85; margin-bottom:5px;
+      font-size:12px; font-weight:600; opacity:.85; margin-bottom:5px;
       --mdc-icon-size:14px;
     }
     .maint-badge {
-      margin-left:auto; font-size:9px; font-weight:700; letter-spacing:.5px;
+      margin-right:auto; font-size:12px; font-weight:700;
       background:rgba(255,152,0,.3); color:#ffb040; padding:2px 7px; border-radius:6px;
     }
     .maint-bar { height:5px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; }
     .maint-fill      { height:100%; background:rgba(0,249,249,.7); border-radius:3px; transition:width .5s; }
     .maint-fill-warn { background:#ff9800; }
-    .maint-val { font-size:9px; opacity:.55; margin-top:4px; text-align:right; font-weight:500; }
+    .maint-val { font-size:12px; opacity:.85; margin-top:4px; display:flex; justify-content:flex-end; align-items:center; gap:6px; flex-wrap:wrap; font-weight:500; }
 
     /* ── Inondation ── */
     .flood-bar {
@@ -1176,6 +1152,7 @@ class SpaCard extends LitElement {
       background:rgba(0,0,0,.68); border-color:rgba(0,249,249,.25);
       backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
     }
+    .flood-lost  { background:rgba(20,8,0,.8); border-color:rgba(255,152,0,.7); color:#ffb040; }
     .flood-alert { background:rgba(60,0,0,.8); border-color:rgba(255,80,80,.7); animation:flood-pulse 1.2s ease-in-out infinite; }
     @keyframes flood-pulse { 0%,100%{box-shadow:0 0 0 rgba(255,50,50,0)} 50%{box-shadow:0 0 14px rgba(255,80,80,.5)} }
     .flood-left  { display:flex; align-items:center; gap:7px; }
@@ -1183,7 +1160,7 @@ class SpaCard extends LitElement {
     .flood-icon-alert { color:#ff5555; animation:pulse 1s infinite; }
     .flood-label { font-size:12px; font-weight:600; letter-spacing:.4px; }
     .flood-right { display:flex; align-items:center; gap:6px; }
-    .flood-pill  { display:flex; align-items:center; gap:3px; padding:3px 8px; border-radius:8px; font-size:10px; font-weight:600; --mdc-icon-size:14px; }
+    .flood-pill  { display:flex; align-items:center; gap:3px; padding:3px 8px; border-radius:8px; font-size:12px; font-weight:600; --mdc-icon-size:14px; }
     .pill-ok     { background:rgba(0,249,249,.15); color:var(--accent); border:1px solid rgba(0,249,249,.2); }
     .pill-warn   { background:rgba(255,152,0,.25); color:#ffb040; border:1px solid rgba(255,152,0,.3); }
 
@@ -1196,12 +1173,12 @@ class SpaCard extends LitElement {
     .cg-row.cg-oor { border-color:rgba(255,152,0,.5); background:rgba(255,152,0,.07); }
     .cg-top  { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
     .cg-left { display:flex; align-items:center; gap:5px; flex:0 0 64px; }
-    .cg-icon      { --mdc-icon-size:16px; opacity:.55; }
+    .cg-icon      { --mdc-icon-size:16px; opacity:.85; }
     .cg-icon-warn { color:var(--warn); opacity:1; }
-    .cg-label { font-size:11px; font-weight:500; letter-spacing:.8px; opacity:.7; }
+    .cg-label { font-size:12px; font-weight:500; letter-spacing:.8px; opacity:.85; }
     .cg-val   { flex:1; font-size:22px; font-weight:200; color:var(--accent); line-height:1; text-align:center; }
-    .cg-unit  { font-size:9px; opacity:.7; margin-left:2px; }
-    .cg-status{ font-size:9px; font-weight:600; letter-spacing:.8px; padding:3px 8px; border-radius:8px; }
+    .cg-unit  { font-size:12px; opacity:.85; margin-left:2px; }
+    .cg-status{ font-size:12px; font-weight:600; letter-spacing:.8px; padding:3px 8px; border-radius:8px; }
     .cs-ok    { background:rgba(0,249,249,.12); color:#00f9f9; }
     .cs-warn  { background:rgba(255,152,0,.18); color:#ff9800; }
     .cg-track-wrap { position:relative; padding-bottom:14px; }
@@ -1209,20 +1186,18 @@ class SpaCard extends LitElement {
     .cg-zone  { position:absolute; top:0; height:100%; border-radius:0; }
     .cg-danger{ background:rgba(255,80,80,.25); }
     .cg-ok    { background:rgba(0,249,249,.22); }
-    .cg-zone:first-child { border-radius:4px 0 0 4px; }
-    .cg-zone:last-child  { border-radius:0 4px 4px 0; }
     .cg-sep   { position:absolute; top:-2px; height:12px; width:1.5px; background:rgba(255,255,255,.25); transform:translateX(-50%); }
     .cg-cursor{ position:absolute; top:50%; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%; transition:left .5s cubic-bezier(.4,0,.2,1); z-index:2; }
     .cg-needle{ position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(2px); width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid; }
     .cg-labs  { position:relative; height:14px; margin-top:3px; }
-    .cg-lab   { position:absolute; transform:translateX(-50%); font-size:9px; opacity:.45; white-space:nowrap; }
+    .cg-lab   { position:absolute; transform:translateX(-50%); font-size:12px; opacity:.85; white-space:nowrap; }
 
     /* ── Interrupteurs ── */
     .sw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:12px; width:100%; }
     .sw-card {
-      background:var(--glass); padding:15px 10px; border-radius:20px; text-align:center;
+      background:rgba(0,0,0,.6); color:#fff; min-height:76px; padding:15px 10px; border-radius:20px; text-align:center;
       border:1px solid rgba(255,255,255,.1); transition:border-color .3s,background .3s,transform .15s;
-      cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:10px;
+      cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:12px;
     }
     .sw-card:hover  { background:rgba(255,255,255,.12); }
     .sw-card:active { transform:scale(.95); }
@@ -1230,10 +1205,7 @@ class SpaCard extends LitElement {
     .sw-card ha-icon { --mdc-icon-size:22px; }
 
     /* ── Caméra ── */
-    .cam-container { display:flex; align-items:center; justify-content:center; }
-    .cam-crop      { overflow:hidden; border:2px solid rgba(255,255,255,.2); background:#000; position:relative; box-shadow:0 10px 30px rgba(0,0,0,.5); }
-    .cam-crop hui-image { width:100%; height:100%; object-fit:cover; }
-    .cam-unavailable { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; opacity:.4; font-size:11px; }
+    .cam-crop-side.cam-unavailable { cursor:default; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; opacity:.85; font-size:12px; }
 
     /* ── Contrôle chauffe ── */
     .heat-ctrl {
@@ -1242,13 +1214,13 @@ class SpaCard extends LitElement {
     }
     .heat-btn {
       flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
-      padding:8px 12px; border-radius:14px; border:1px solid; cursor:pointer;
-      font-size:11px; font-weight:600; letter-spacing:.4px;
+      padding:8px 12px; min-height:48px; border-radius:14px; border:1px solid; cursor:pointer;
+      font-size:12px; font-weight:600; letter-spacing:.4px;
       transition:all .25s; font-family:var(--paper-font-body1_-_font-family,sans-serif);
       --mdc-icon-size:16px;
     }
     .heat-on  { background:rgba(251,146,60,.15); border-color:rgba(251,146,60,.5); color:#fb923c; }
-    .heat-off { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.45); }
+    .heat-off { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15); color:rgba(255,255,255,.85); }
     .heat-btn:active { transform:scale(.96); }
     .heat-temps {
       display:flex; align-items:center; gap:6px;
@@ -1257,53 +1229,19 @@ class SpaCard extends LitElement {
     }
     .heat-target { font-size:18px; font-weight:200; color:var(--accent); min-width:38px; text-align:center; }
     .heat-t-btn {
-      width:26px; height:26px; border-radius:50%;
+      width:48px; height:48px; padding:0; color:#fff; border-radius:50%;
       background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
       display:flex; align-items:center; justify-content:center;
-      cursor:pointer; --mdc-icon-size:14px; transition:.15s;
+      cursor:pointer; --mdc-icon-size:22px; transition:.15s;
     }
     .heat-t-btn:hover  { background:rgba(0,249,249,.15); border-color:var(--accent); }
     .heat-t-btn:active { transform:scale(.9); }
 
-    /* ── Programmation ── */
-    .sched-bar {
-      display:flex; align-items:center; gap:7px; width:100%;
-      background:rgba(107,142,255,.08); border:1px solid rgba(107,142,255,.25);
-      border-radius:14px; padding:7px 11px; box-sizing:border-box;
-      margin-bottom:5px;
-    }
-    .sched-icon { --mdc-icon-size:16px; color:#6b8eff; flex-shrink:0; }
-    .sched-col  { display:flex; flex-direction:column; gap:1px; flex:0 0 auto; }
-    .sched-title{ font-size:9px; text-transform:uppercase; letter-spacing:.6px; opacity:.45; }
-    .sched-start{ font-size:9px; color:#6b8eff; opacity:.8; }
-    .sched-time-ctrl {
-      flex:1; display:flex; align-items:center; justify-content:center; gap:4px;
-    }
-    .sched-btn {
-      font-size:9px; color:rgba(255,255,255,.4);
-      background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
-      border-radius:6px; padding:2px 5px; cursor:pointer; transition:.15s;
-      white-space:nowrap;
-    }
-    .sched-btn:hover  { background:rgba(107,142,255,.2); color:#6b8eff; border-color:rgba(107,142,255,.4); }
-    .sched-btn:active { transform:scale(.93); }
-    .sched-val {
-      font-size:16px; font-weight:300; color:#6b8eff;
-      min-width:44px; text-align:center; letter-spacing:.5px;
-    }
-    .sched-set-btn {
-      background:rgba(107,142,255,.18); border:1px solid rgba(107,142,255,.4);
-      color:#6b8eff; border-radius:8px; padding:3px 8px;
-      font-size:12px; font-weight:700; cursor:pointer; transition:.15s; flex-shrink:0;
-    }
-    .sched-set-btn:hover  { background:rgba(107,142,255,.32); }
-    .sched-set-btn:active { transform:scale(.93); }
-
     /* Bouton ✓ reset maintenance */
     .maint-reset-btn {
-      margin-left:auto; background:rgba(52,211,153,.15);
+      width:48px; height:48px; margin:-4px -6px -4px auto; background:rgba(52,211,153,.15);
       border:1px solid rgba(52,211,153,.4); color:#34d399;
-      border-radius:6px; padding:1px 6px; font-size:10px; font-weight:700;
+      border-radius:12px; padding:0; font-size:20px; font-weight:700;
       cursor:pointer; transition:.15s; line-height:1.4;
     }
     .maint-reset-btn:hover  { background:rgba(52,211,153,.3); }
@@ -1311,53 +1249,40 @@ class SpaCard extends LitElement {
 
     /* ── Caméra + programmation (split gauche/droite) ── */
     .cam-split {
-      display:flex; gap:10px; width:100%; height:100%;
+      display:flex; gap:10px; width:100%; min-height:100%;
       align-items:stretch;
     }
 
     /* Gauche — caméra */
     .cam-left { flex:1; display:flex; align-items:center; justify-content:center; }
     .cam-crop-side {
-      position:relative; width:100%; height:100%;
+      position:relative; display:block; width:100%; height:100%; min-height:160px; padding:0;
       overflow:hidden; cursor:pointer;
       border:1px solid rgba(255,255,255,.15); background:#000;
       box-shadow:0 4px 16px rgba(0,0,0,.5);
       transition:box-shadow .2s;
     }
     .cam-crop-side:hover { box-shadow:0 4px 24px rgba(0,249,249,.2); }
-    .cam-crop-side hui-image { width:100%; height:100%; object-fit:cover; }
+    .cam-crop-side hui-image { display:block; width:100%; height:100%; pointer-events:none; }
     .cam-expand-hint {
       position:absolute; bottom:6px; right:6px;
       background:rgba(0,0,0,.5); border-radius:6px; padding:3px 5px;
-      --mdc-icon-size:14px; color:rgba(255,255,255,.6); opacity:0;
-      transition:opacity .2s;
+      --mdc-icon-size:14px; color:#fff;
     }
-    .cam-crop-side:hover .cam-expand-hint { opacity:1; }
 
-    /* Modal plein écran */
-    .cam-modal {
-      position:absolute; inset:0; z-index:100;
-      background:rgba(0,0,0,.92);
-      display:flex; align-items:center; justify-content:center;
-      border-radius:30px; cursor:pointer;
-    }
-    .cam-modal-inner {
-      position:relative; width:calc(100% - 24px); height:calc(100% - 48px);
-      cursor:default;
-    }
+    /* Plein écran */
+    .cam-modal { width:100vw; height:100vh; max-width:none; max-height:none; margin:0; padding:0; border:none; background:#000; }
+    .cam-modal::backdrop { background:#000; }
+    .cam-modal hui-image { display:block; width:100%; height:100%; }
     .cam-modal-close {
-      position:absolute; top:-28px; right:0; z-index:10;
-      background:rgba(255,255,255,.15); border:none; color:#fff;
-      border-radius:8px; padding:3px 10px; font-size:13px; cursor:pointer;
-      transition:.15s;
+      position:absolute; top:12px; right:12px; z-index:10; width:56px; height:56px;
+      background:rgba(0,0,0,.75); border:2px solid #fff; color:#fff; border-radius:14px; font-size:22px; cursor:pointer;
     }
-    .cam-modal-close:hover { background:rgba(255,80,80,.4); }
-    .cam-modal-inner hui-image { width:100%; height:100%; object-fit:contain; }
 
     /* Droite — programmation */
     .prog-right {
       flex:1; min-width:110px; display:flex; flex-direction:column;
-      gap:10px; overflow:hidden;
+      gap:10px;
       background:rgba(0,0,0,.72);
       border-radius:14px;
       padding:10px 9px;
@@ -1375,7 +1300,7 @@ class SpaCard extends LitElement {
     }
     .ps-ready { background:rgba(52,211,153,.18); color:#34d399; }
     .ps-heat  { background:rgba(251,146,60,.18);  color:#fb923c; }
-    .ps-idle  { background:rgba(255,255,255,.08); color:rgba(255,255,255,.45); }
+    .ps-idle  { background:rgba(255,255,255,.08); color:rgba(255,255,255,.85); }
 
     /* Températures */
     .prog-temps-mini {
@@ -1387,21 +1312,21 @@ class SpaCard extends LitElement {
     .ptm-accent { color:var(--accent); }
     .ptm-arr    { font-size:16px; opacity:.3; }
     .ptm-dur    {
-      font-size:14px; font-weight:500; opacity:.6;
+      font-size:14px; font-weight:500; opacity:.85;
       margin-left:auto; color:var(--accent);
     }
 
     /* Sélecteur heure */
     .prog-time-mini { display:flex; flex-direction:column; gap:5px; }
     .ptm-label {
-      font-size:12px; text-transform:uppercase; letter-spacing:1px; opacity:.4; font-weight:500;
+      font-size:12px; text-transform:uppercase; letter-spacing:1px; opacity:.85; font-weight:500;
     }
     .ptm-row {
-      display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px;
     }
     .prog-adj-btn {
       background:rgba(107,142,255,.14); border:1px solid rgba(107,142,255,.35);
-      color:#6b8eff; border-radius:8px; padding:7px 10px;
+      color:#9db4ff; border-radius:10px; min-height:48px; padding:4px 0;
       font-size:13px; font-weight:700; cursor:pointer;
       transition:.15s; font-family:inherit; flex:1;
     }
@@ -1410,37 +1335,48 @@ class SpaCard extends LitElement {
 
     /* Heure affichée */
     .prog-time-display {
-      font-size:36px; font-weight:200; color:#6b8eff;
-      min-width:0; flex:2; text-align:center; letter-spacing:.5px;
+      font-size:36px; font-weight:200; color:#9db4ff;
+      text-align:center; line-height:1.1; letter-spacing:.5px;
     }
 
     /* Ligne démarrage */
     .prog-start-mini {
-      font-size:13px; opacity:.6; text-align:center;
+      font-size:13px; opacity:.85; text-align:center;
       background:rgba(255,255,255,.04); border-radius:8px; padding:6px 8px;
     }
-    .prog-start-mini strong { color:rgba(255,255,255,.85); font-size:16px; }
 
     /* Boutons action */
     .prog-actions-mini { display:flex; flex-direction:column; gap:6px; margin-top:auto; }
     .prog-action-btn {
       display:flex; align-items:center; justify-content:center;
-      gap:6px; padding:11px 8px; border-radius:12px; border:1px solid;
+      gap:6px; min-height:48px; padding:8px; border-radius:12px; border:1px solid;
       cursor:pointer; font-size:14px; font-weight:700; letter-spacing:.2px;
       transition:all .2s; font-family:inherit; --mdc-icon-size:18px;
       width:100%;
     }
     .pab-on    { background:rgba(251,146,60,.15); border-color:rgba(251,146,60,.5); color:#fb923c; }
-    .pab-off   { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18); color:rgba(255,255,255,.5); }
-    .pab-sched { background:rgba(107,142,255,.15); border-color:rgba(107,142,255,.45); color:#6b8eff; }
+    .pab-off   { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.18); color:rgba(255,255,255,.85); }
+    .pab-sched { background:rgba(107,142,255,.15); border-color:rgba(107,142,255,.45); color:#9db4ff; }
     .prog-action-btn:hover  { filter:brightness(1.2); }
     .prog-action-btn:active { transform:scale(.96); }
 
     /* ── Nav ── */
-    .nav { display:flex; justify-content:space-around; padding-top:16px; border-top:1px solid rgba(255,255,255,.1); }
-    .nav ha-icon { opacity:.3; cursor:pointer; --mdc-icon-size:24px; transition:opacity .2s,color .2s; }
-    .nav ha-icon:hover  { opacity:.7; }
-    .nav ha-icon.active { opacity:1; color:var(--accent); }
+    .nav { display:flex; justify-content:space-around; gap:4px; padding-top:8px; margin-top:8px; border-top:1px solid rgba(255,255,255,.2); }
+    .nav button {
+      flex:1; min-width:48px; min-height:52px; padding:4px 2px; border:none; border-radius:12px; background:transparent;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+      font-size:12px; font-weight:600; opacity:.8; cursor:pointer; --mdc-icon-size:24px; transition:opacity .2s,color .2s;
+    }
+    .nav button:hover  { opacity:1; }
+    .nav button.active { opacity:1; color:var(--accent); background:rgba(0,249,249,.12); }
+
+    /* ── Petits écrans : caméra au-dessus de la programmation ── */
+    @container (max-width:430px) {
+      .cam-split { flex-direction:column; }
+      .cam-left  { flex:0 0 auto !important; }
+      .cam-left .cam-crop-side { height:190px !important; }
+    }
+    @media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
 
     /* ── Animations ── */
     @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
@@ -1449,12 +1385,14 @@ class SpaCard extends LitElement {
   `;
 }
 
-customElements.define('spa-card', SpaCard);
+if (!customElements.get('spa-card')) customElements.define('spa-card', SpaCard);
+
+console.info(`SPA-CARD V${SPA_CARD_VERSION}`);
 
 window.customCards = window.customCards || [];
-window.customCards.push({
+if (!window.customCards.some(c => c.type === 'spa-card')) window.customCards.push({
   type:        'spa-card',
-  name:        'Spa Master V33.11 — LayZSpa',
+  name:        `Spa Master V${SPA_CARD_VERSION} — LayZSpa`,
   description: 'Supervision spa — températures, statut LayZSpa, chimie, maintenance, caméra, équipements.',
   preview:     true
 });
