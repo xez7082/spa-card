@@ -1,5 +1,7 @@
 # 🛁 Spa Card - Home Assistant
 
+[![Discord](https://img.shields.io/discord/1586764429154975865?color=7289da&logo=discord&logoColor=white)](https://discord.gg/KV7V337FuM)
+
 > Une carte de contrôle moderne et élégante pour votre spa LayZSpa dans Home Assistant
 
 <p align="center">
